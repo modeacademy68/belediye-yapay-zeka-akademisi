@@ -69,17 +69,57 @@
   const balon = document.getElementById('balon');
   const balonYazi = document.getElementById('balonYazi');
   const satirlar = A.konusma || [];
-  let satirNo = 0, yaziZaman;
+  let satirNo = 0, yaziZaman, sonrakiZaman;
+
+  /* Sesli anlatım: tarayıcının Türkçe sesi (temsilî başkan; gerçek kişinin sesi değil) */
+  const dinle = document.getElementById('dinle');
+  const sesVar = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
+  let sesli = false, acilisBitti = false, trSes = null;
+  function sesSec() {
+    const tr = speechSynthesis.getVoices().filter((v) => /^tr/i.test(v.lang));
+    trSes = tr.find((v) => /tolga|ahmet|erkek|male/i.test(v.name)) || tr.find((v) => /google/i.test(v.name)) || tr[0] || null;
+  }
+  if (sesVar) { sesSec(); speechSynthesis.addEventListener('voiceschanged', sesSec); }
+  function konus(metin, bitince) {
+    if (!sesli || !sesVar) { bitince && bitince(false); return; }
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(metin.replace(/[’']/g, ''));
+    u.lang = 'tr-TR'; if (trSes) u.voice = trSes; u.rate = 1; u.pitch = 0.95;
+    let bitti = false; const son = () => { if (!bitti) { bitti = true; bitince && bitince(true); } };
+    u.onend = son; u.onerror = son;
+    speechSynthesis.speak(u);
+  }
+  function sesDurum(acik) {
+    sesli = acik;
+    dinle.setAttribute('aria-pressed', acik);
+    dinle.querySelector('.dinle-yazi').textContent = acik ? 'Sesi kapat' : 'Başkanı dinle';
+    if (!acik && sesVar) speechSynthesis.cancel();
+  }
+  if (!sesVar) dinle.hidden = true;
+  dinle.addEventListener('click', () => {
+    if (sesli) { sesDurum(false); return; }
+    sesDurum(true);
+    acilisBitti = false; satirNo = 0;
+    clearInterval(yaziZaman); clearTimeout(sonrakiZaman);
+    balon.style.opacity = 1;
+    satirYaz();
+  });
+
   function satirYaz() {
-    const metin = satirlar[satirNo % satirlar.length];
+    const sira = satirNo % satirlar.length;
+    const metin = satirlar[sira];
     satirNo++;
-    if (azHareket) { balonYazi.textContent = metin; return; }
+    const sesle = sesli && !acilisBitti;
+    let yaziBitti = false, sesBitti = !sesle;
+    const ilerle = () => { if (yaziBitti && sesBitti) sonrakiZaman = setTimeout(satirYaz, sesle ? 700 : 2600); };
+    if (sesle) konus(metin, () => { sesBitti = true; if (sira === satirlar.length - 1) acilisBitti = true; ilerle(); });
+    if (azHareket) { balonYazi.textContent = metin; yaziBitti = true; ilerle(); return; }
     let i = 0;
     clearInterval(yaziZaman);
     yaziZaman = setInterval(() => {
       i++;
       balonYazi.innerHTML = metin.slice(0, i) + '<span class="imlec"></span>';
-      if (i >= metin.length) { clearInterval(yaziZaman); setTimeout(satirYaz, 2600); }
+      if (i >= metin.length) { clearInterval(yaziZaman); yaziBitti = true; ilerle(); }
     }, 32);
   }
 
@@ -91,6 +131,7 @@
     if (!metin) metin = (A.rehber || {})[sonBolum];
     if (!metin || rehberBalon.textContent === metin) return;
     rehberBalon.textContent = metin;
+    if (sesli) { acilisBitti = true; konus(metin); }
     if (window.gsap && !azHareket) gsap.fromTo(rehberBalon, { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.4, ease: 'back.out(2)' });
   }
   document.getElementById('rehberYuz').addEventListener('click', () => {
