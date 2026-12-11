@@ -65,11 +65,6 @@
       <span class="ornek-etiket">${o.etiket}</span>
       <b>${o.ad}</b><span class="ornek-ders">${o.ders}</span>
     </a>`).join('');
-  document.getElementById('yarisIzgara').innerHTML = (A.yarislar || []).map((y) => `
-    <article class="yaris-kart">
-      <img src="img/yaris/${y.img}.webp" alt="" loading="lazy">
-      <div><h3>${y.ad}</h3><p>${y.ozet}</p><span class="yaris-hazirlik">Hazırlık: ${y.hazirlik}</span></div>
-    </article>`).join('');
 
   /* Açılışta başkanın konuşma balonu: yazı daktilo gibi akar, sırayla döner */
   const balon = document.getElementById('balon');
@@ -247,13 +242,24 @@
   const kareler = [];
   let sonCizilen = -1;
   const durum = { kare: 0 };
+  const kareAdres = (i) => `kare/k${String(i).padStart(3, '0')}.webp`;
   for (let i = 1; i <= KARE_SAYISI; i++) {
     const img = new Image();
     img.decoding = 'async';
-    img.src = `kare/k${String(i).padStart(3, '0')}.webp`;
-    if (i === 1) img.onload = () => ciz(0, true);
+    if (i === 1) { img.onload = () => ciz(0, true); img.src = kareAdres(1); }
     kareler.push(img);
   }
+  /* Kalan kareler sahne yaklaşınca indirilir: açılış 5 MB beklemez */
+  let karelerIstendi = false;
+  function kareleriYukle() {
+    if (karelerIstendi) return;
+    karelerIstendi = true;
+    kareler.forEach((img, n) => { if (n) { img.onload = () => { if (Math.round(durum.kare) === n) ciz(n, true); }; img.src = kareAdres(n + 1); } });
+  }
+  if ('IntersectionObserver' in window) {
+    const goz = new IntersectionObserver((g) => { if (g.some((x) => x.isIntersecting)) { kareleriYukle(); goz.disconnect(); } }, { rootMargin: '40% 0px' });
+    goz.observe(document.getElementById('yolculuk'));
+  } else kareleriYukle();
   function boyutla() {
     const o = Math.min(devicePixelRatio || 1, 2);
     tuval.width = tuval.clientWidth * o;
@@ -294,7 +300,6 @@
   /* Bölüm girişleri */
   gsap.from('.adim', { y: 40, opacity: 0, duration: 0.6, stagger: 0.06, ease: 'power2.out', scrollTrigger: { trigger: '#yolPanel', start: 'top 80%' } });
   gsap.from('.ornek-kart', { y: 50, opacity: 0, duration: 0.7, stagger: 0.08, ease: 'power2.out', scrollTrigger: { trigger: '#ornekIzgara', start: 'top 80%' } });
-  gsap.from('.yaris-kart', { y: 50, opacity: 0, duration: 0.7, stagger: 0.08, ease: 'power2.out', scrollTrigger: { trigger: '#yarisIzgara', start: 'top 80%' } });
   gsap.from('.yol-liste li', { y: 60, opacity: 0, duration: 0.7, stagger: 0.12, ease: 'power2.out', scrollTrigger: { trigger: '.yol-liste', start: 'top 80%' } });
   gsap.from('.takvim-liste li', { x: -40, opacity: 0, duration: 0.6, stagger: 0.08, ease: 'power2.out', scrollTrigger: { trigger: '.takvim-liste', start: 'top 80%' } });
   gsap.fromTo('.kapanis-zemin', { scale: 1.15 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '.kapanis', start: 'top bottom', end: 'bottom bottom', scrub: true } });

@@ -4,11 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Çubuk Gençlik Bilişim Atölyesi · Öneri taslağı</title>
+<meta name="description" content="Çubuk Belediyesi Gençlik Bilişim Atölyesi önerisi: 10–18 yaş arası Çubuklu gençlere ücretsiz online bilişim eğitimi, TEKNOFEST ve TÜBİTAK hazırlığı.">
+<meta name="theme-color" content="#0a1733">
+<meta property="og:title" content="Çubuk Gençlik Bilişim Atölyesi · Öneri taslağı">
+<meta property="og:description" content="Çubuk Belediyesi Gençlik Bilişim Atölyesi önerisi: 10–18 yaş arası Çubuklu gençlere ücretsiz online bilişim eğitimi, TEKNOFEST ve TÜBİTAK hazırlığı.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="img/cubuk-ilce.webp">
+<link rel="icon" href="img/cubuk-logo.webp" type="image/webp">
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="stil.css?v=20261212d">
+<link rel="stylesheet" href="stil.css?v=20261213a">
 </head>
 <body>
 
@@ -27,6 +34,7 @@
     <a href="proje-ussu.html">Proje Üssü</a>
     <a href="#egitmen">Eğitmenler</a>
     <a href="#takvim">Takvim</a>
+    <a href="#sss">Sorular</a>
   </nav>
   <a class="dugme dugme-kucuk" href="basvuru.html">Başvur</a>
 </header>
@@ -62,7 +70,7 @@
       <div class="balon" id="balon" aria-live="polite"><span id="balonYazi"></span><button class="dinle" id="dinle" type="button" aria-pressed="false"><span class="dinle-ikon" aria-hidden="true"></span><span class="dinle-yazi">Başkanı dinle</span></button></div>
       <img class="baskan-img" id="baskanImg" src="img/baskan-3b.webp" alt="Belediye başkanını temsil eden 3B karakter" width="720" height="1280">
       <canvas class="baskan-img baskan-tuval" id="baskanTuval" aria-hidden="true" hidden></canvas>
-      <video id="baskanVideo" src="video/baskan-3b.mp4" muted loop playsinline preload="auto" hidden></video>
+      <video id="baskanVideo" src="video/baskan-3b.mp4" muted loop playsinline preload="metadata" hidden></video>
       <figcaption class="baskan-not">Temsilî görsel</figcaption>
     </figure>
   </div>
@@ -171,21 +179,6 @@
   </div>
 </section>
 
-<!-- Robot yarışları -->
-<section id="yaris" class="yaris" data-rehber="yaris">
-  <div class="kap">
-    <div class="bolum-ust">
-      <div>
-        <p class="ust-etiket koyu">Robot ve araç yarışları</p>
-        <h2 class="bolum-baslik">Çubuk’un robotu<br>pistte yarışsın.</h2>
-      </div>
-      <p class="bolum-giris">Kurs yollarında öğrendiğini TEKNOFEST’in robot ve araç yarışmalarında sahaya taşı. Takımını Proje Üssü’nde kur, mentörünle hazırlan.</p>
-    </div>
-    <div class="yaris-izgara" id="yarisIzgara"></div>
-    <p class="takvim-not koyu-not">Başvuru tarihleri her yıl değişir; güncel takvim Proje Üssü’ndeki yarışma listesinde.</p>
-  </div>
-</section>
-
 <!-- Proje Üssü -->
 <section id="ussu" class="ussu" data-rehber="ussu">
   <div class="kap ussu-izgara">
@@ -258,14 +251,59 @@
   </div>
 </section>
 
+<!-- Belediye için -->
+<section id="belediye" class="belediye" data-rehber="belediye">
+  <div class="kap">
+    <div class="bolum-ust">
+      <div>
+        <p class="ust-etiket koyu">Belediye için</p>
+        <h2 class="bolum-baslik">Kim ne yapar,<br>belediye ne görür?</h2>
+      </div>
+      <p class="bolum-giris">Atölye Çubuk Belediyesinin adıyla açılır. Eğitim içeriği ve platform hazırdır; belediye duyurur, yetkilendirir ve sonuçları tek ekrandan izler.</p>
+    </div>
+    <div class="belediye-izgara">
+      <article>
+        <span class="belediye-no">1</span>
+        <h3>Belediye</h3>
+        <ul>
+          <li>Atölyeyi gençlere ve okullara duyurur</li>
+          <li>Eğitmen ve mentör yetkilerini onaylar</li>
+          <li>Dönem takvimini ve şenlik gününü belirler</li>
+        </ul>
+      </article>
+      <article>
+        <span class="belediye-no">2</span>
+        <h3>Atölye ekibi</h3>
+        <ul>
+          <li>45 kursluk hazır içerik ve ders platformu</li>
+          <li>Ödev değerlendirme, sertifika ve mentörlük</li>
+          <li>Veli bilgilendirmesi ve teknik destek</li>
+        </ul>
+      </article>
+      <article class="belediye-koyu">
+        <span class="belediye-no">3</span>
+        <h3>Belediyenin göreceği rapor</h3>
+        <ul>
+          <li>Başvuran ve derse devam eden genç sayısı</li>
+          <li>Tamamlanan kurslar ve verilen sertifikalar</li>
+          <li>Kurulan takımlar ve yarışma başvuruları</li>
+          <li>Okul ve mahalleye göre dağılım</li>
+        </ul>
+      </article>
+    </div>
+    <p class="belediye-not">Rapor başlıkları öneridir; ölçülecek göstergeler belediyeyle birlikte kesinleştirilir.</p>
+  </div>
+</section>
+
 <!-- 5. Takvim -->
 <section id="takvim" class="takvim" data-rehber="takvim">
   <div class="kap">
+    <p class="ust-etiket">Dönem takvimi</p>
     <h2 class="bolum-baslik">Bu dönem Çubuk’ta</h2>
     <ol class="takvim-liste">
       <li><time><b>1.</b> hafta</time><div><h3>Başvurular açılıyor</h3><p>10–18 yaş arası Çubuklu tüm gençler ücretsiz başvurur.</p></div><span class="tur">Duyuru</span></li>
-      <li><time><b>2.</b> hafta</time><div><h3>Asenkron dersler başlıyor: alanını seç, derslere başla</h3><p>Evden katılım, kendi alanında, kendi hızında.</p></div><span class="tur">Atölye</span></li>
-      <li><time><b>4.</b> hafta</time><div><h3>Takım kurma haftası</h3><p>Proje Üssü’nde takımını kur, projelerinizi geliştirmeye başla.</p></div><span class="tur">Proje</span></li>
+      <li><time><b>2.</b> hafta</time><div><h3>Dersler başlıyor: alanını seç, kendi hızında ilerle</h3><p>Dersleri evden, istediğin gün ve saatte izlersin.</p></div><span class="tur">Atölye</span></li>
+      <li><time><b>4.</b> hafta</time><div><h3>Takım kurma haftası</h3><p>Proje Üssü’nde takımını kur, projeni geliştirmeye başla.</p></div><span class="tur">Proje</span></li>
       <li><time><b>8.</b> hafta</time><div><h3>Yarışma başvuru kampı</h3><p>TEKNOFEST ve TÜBİTAK 2204-A başvuru dosyaları birlikte hazırlanır.</p></div><span class="tur">Yarışma</span></li>
       <li><time><b>Son</b> hafta</time><div><h3>Çubuk Gençlik Teknoloji Şenliği</h3><p>Proje sergisi, sertifika ve ödül töreni.</p></div><span class="tur">Etkinlik</span></li>
     </ol>
@@ -283,7 +321,28 @@
         <div><dt>Devam bildirimi</dt><dd>Öğrenci derse girdiğinde ve çıktığında aileye haber gider.</dd></div>
         <div><dt>Gelişim raporu</dt><dd>Tamamlanan dersler, projeler ve puanlar veli panelinde.</dd></div>
         <div><dt>Denetimli ortam</dt><dd>Mentör eşliğinde; reklam yok, yabancıyla mesajlaşma yok.</dd></div>
+        <div><dt>Ücret yok</dt><dd>Eğitim, sertifika ve mentörlük Çubuklu gençler için ücretsizdir.</dd></div>
       </dl>
+    </div>
+  </div>
+</section>
+
+<!-- Sık sorulan sorular -->
+<section id="sss" class="sss" data-rehber="sss">
+  <div class="kap sss-izgara">
+    <div>
+      <p class="ust-etiket koyu">Sık sorulan sorular</p>
+      <h2 class="bolum-baslik">Aklına takılan<br>bir şey mi var?</h2>
+      <p class="bolum-giris">Öğrencilerin ve ailelerin en çok sorduğu sorular. Yanıtını bulamazsan başvuru formunda not bırakabilirsin.</p>
+    </div>
+    <div class="sss-liste">
+      <details open><summary>Kimler başvurabilir?</summary><p>Çubuk’ta yaşayan ya da Çubuk’ta okuyan 10–18 yaş arası tüm gençler. Daha önce kod yazmış olmak gerekmez.</p></details>
+      <details><summary>Gerçekten ücretsiz mi?</summary><p>Evet. Dersler, ödev değerlendirmesi, sertifika ve mentörlük için öğrenciden ya da aileden ücret alınmaz.</p></details>
+      <details><summary>Ne gerekiyor?</summary><p>İnternete bağlı bir bilgisayar yeterli. Robotik derslerinde devreler önce sanal ortamda kurulur; malzeme almak zorunlu değildir.</p></details>
+      <details><summary>Dersler ne zaman?</summary><p>Video dersleri istediğin gün ve saatte izlersin. Canlı ders ve mentör görüşmesi saatlerini eğitmenin duyurur.</p></details>
+      <details><summary>Hangi kurstan başlayacağım?</summary><p>Başvurudan sonra kısa bir tanışma yapılır. Yeni başlayanlar ilk kurstan, deneyimi olanlar seviyesine uygun kurstan başlar. Kurslar sırayla açılır.</p></details>
+      <details><summary>Sertifika alacak mıyım?</summary><p>Her kursu derslerini ve ödevlerini tamamlayarak bitirdiğinde o kursun sertifikasını alırsın.</p></details>
+      <details><summary>Çocuğumun bilgileri nasıl korunuyor?</summary><p>Yalnızca başvuru ve eğitim için gereken bilgiler istenir; reklam amacıyla kullanılmaz. Aydınlatma metni ve veli onayı belediyeyle birlikte hazırlanacaktır.</p></details>
     </div>
   </div>
 </section>
@@ -300,7 +359,7 @@
 </main>
 
 <!-- Sayfada dolaşan rehber başkan -->
-<aside class="rehber" id="rehber" aria-live="polite">
+<aside class="rehber" id="rehber">
   <p class="rehber-balon" id="rehberBalon"></p>
   <button class="rehber-yuz" id="rehberYuz" type="button" aria-label="Başa dön">
     <img src="img/baskan-temsili.webp" alt="">
@@ -318,11 +377,12 @@
     lisans <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.tr">CC BY-SA 4.0</a>. Kaydırma sahnesindeki uçuş videosu, Yeşil Çubuk Parkı 01 fotoğrafından başlatılarak yapay zekâ ile üretilmiştir; aynı lisansla paylaşılır.</p>
 </footer>
 
-<script src="ayar.js?v=20261212d"></script>
-<script src="egitim-veri.js?v=20261212d"></script>
+<script src="ayar.js?v=20261213a"></script>
+<script src="egitim-veri.js?v=20261213a"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script>window.KARE_SAYISI = 120;</script>
-<script src="sayfa.js?v=20261212d"></script>
+<script src="sayfa.js?v=20261213a"></script>
+<script src="menu.js?v=20261213a"></script>
 </body>
 </html>
