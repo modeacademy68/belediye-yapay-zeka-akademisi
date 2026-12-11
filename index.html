@@ -20,6 +20,7 @@
     <span class="amblem-yazi"><b>Çubuk</b> Belediyesi</span>
   </a>
   <nav class="menu" aria-label="Sayfa bölümleri">
+    <a href="#egitimler">Kurs grupları</a>
     <a href="egitimler.html">Eğitim haritası</a>
     <a href="#ornek">Örnek dersler</a>
     <a href="robot-atolyesi.html">Robot atölyesi</a>
@@ -35,9 +36,9 @@
 <!-- 1. Açılış: Çubuk + temsilî başkan -->
 <section id="acilis" class="acilis">
   <div class="sokak acilis-zemin" role="img" aria-label="Çubuk’tan görüntüler: Yıldırımelören, Karagöl ve yayla göleti">
-    <img src="img/cubuk-koy.webp" alt="">
-    <img src="img/karagol.webp" alt="" loading="lazy">
-    <img src="img/yayla-golet.webp" alt="" loading="lazy">
+    <img src="img/cubuk-ilce.webp" alt="">
+    <img src="img/cubuk-tarihi-evler.webp" alt="" loading="lazy">
+    <img src="img/cubuk-park.webp" alt="" loading="lazy">
   </div>
   <div class="acilis-perde" aria-hidden="true"></div>
 
@@ -51,7 +52,7 @@
         <a class="bag bag-acik" href="basvuru.html">Hemen başvur</a>
       </div>
       <ul class="sayilar">
-        <li><b>6</b><span>alan, 34 kurs</span></li>
+        <li><b>17</b><span>kurs grubu, 45 kurs</span></li>
         <li><b>10–18</b><span>yaş arası</span></li>
         <li><b>%100</b><span>ücretsiz</span></li>
       </ul>
@@ -59,7 +60,9 @@
 
     <figure class="baskan" id="baskan">
       <div class="balon" id="balon" aria-live="polite"><span id="balonYazi"></span><button class="dinle" id="dinle" type="button" aria-pressed="false"><span class="dinle-ikon" aria-hidden="true"></span><span class="dinle-yazi">Başkanı dinle</span></button></div>
-      <img class="baskan-img" id="baskanImg" src="img/baskan-temsili.webp" alt="Belediye başkanını temsil eden görsel" width="572" height="1400">
+      <img class="baskan-img" id="baskanImg" src="img/baskan-3b.webp" alt="Belediye başkanını temsil eden 3B karakter" width="720" height="1280">
+      <canvas class="baskan-img baskan-tuval" id="baskanTuval" aria-hidden="true" hidden></canvas>
+      <video id="baskanVideo" src="video/baskan-3b.mp4" muted loop playsinline preload="auto" hidden></video>
       <figcaption class="baskan-not">Temsilî görsel</figcaption>
     </figure>
   </div>
@@ -96,7 +99,7 @@
     <img class="kare-yedek" src="img/genc.webp" alt="Akşam saatinde odasında dron üzerinde çalışan bir lise öğrencisi">
     <div class="yolculuk-perde" aria-hidden="true"></div>
     <div class="yolculuk-metinler">
-      <p class="ym" data-i="0"><span>Çubuk’un vadilerinde</span> her akşam ışıklar yanıyor.</p>
+      <p class="ym" data-i="0"><span>Çubuk’un sokaklarında</span> her akşam ışıklar yanıyor.</p>
       <p class="ym" data-i="1"><span>O pencerelerin birinde</span> TEKNOFEST’e gidecek takımın kaptanı oturuyor.</p>
       <p class="ym ym-buyuk" data-i="2">Atölye artık onun odasında.</p>
     </div>
@@ -109,12 +112,12 @@
   <div class="kap">
     <div class="bolum-ust">
       <div>
-        <p class="ust-etiket koyu">Kurs yolları</p>
-        <h2 class="bolum-baslik">Alanını seç,<br>yolunu adım adım izle.</h2>
+        <p class="ust-etiket koyu">Kurs grupları</p>
+        <h2 class="bolum-baslik">Grubunu seç,<br>kursları sırayla al.</h2>
       </div>
-      <p class="bolum-giris">Her alan, başlangıçtan ileri seviyeye sıralanmış kurslardan oluşur. Bir kursu bitirince sıradakine geçersin; her kurs sertifikayla biter.</p>
+      <p class="bolum-giris">17 kurs grubu, her biri başlangıçtan ileriye sıralanmış kurslardan oluşur. Bir kursu bitirince sıradakine geçersin; her kurs sertifikayla biter.</p>
     </div>
-    <div class="alan-sekme" role="tablist" aria-label="Alanlar" id="alanSekme"></div>
+    <div class="alan-sekme" role="tablist" aria-label="Kurs grupları" id="alanSekme"></div>
     <div class="yol-panel" id="yolPanel" role="tabpanel" aria-live="polite"></div>
   </div>
 </section>
@@ -273,7 +276,7 @@
 <!-- 6. Aileler -->
 <section id="aile" class="veli" data-rehber="aile">
   <div class="kap veli-izgara">
-    <figure class="veli-gorsel"><img src="img/yayla-golet.webp" alt="Çubuk yaylasında göl ve çam ormanı" loading="lazy"></figure>
+    <figure class="veli-gorsel"><img src="img/cubuk-park.webp" alt="Yeşil Çubuk Parkı ve arkasında Çubuk’un konutları" loading="lazy"></figure>
     <div>
       <h2 class="bolum-baslik">Ailelerin içi rahat</h2>
       <dl class="veli-liste">
@@ -287,7 +290,7 @@
 
 <!-- 7. Kapanış -->
 <section class="kapanis" data-rehber="kapanis">
-  <img class="kapanis-zemin" src="img/karagol.webp" alt="" aria-hidden="true" loading="lazy">
+  <img class="kapanis-zemin" src="img/cubuk-ilce.webp" alt="" aria-hidden="true" loading="lazy">
   <div class="kap">
     <h2>Çubuk’un geleceğini<br>birlikte kodlayalım.</h2>
     <a class="dugme" href="basvuru.html">Ücretsiz başvur</a>
@@ -308,11 +311,11 @@
   <img class="alt-logo" src="img/cubuk-logo.webp" alt="Çubuk Belediyesi logosu" width="191" height="200" loading="lazy">
   <p>Çubuk Belediyesi · Gençlik Bilişim Atölyesi</p>
   <p class="not">Bu sayfa Çubuk Belediyesine sunulmak üzere hazırlanmış öneri taslağıdır; belediyenin onayı olmadan yayınlanamaz. Başkan görseli temsilîdir ve yapay zekâ ile üretilmiştir; gerçek bir kişiyi göstermez. Öğrenci görselleri yapay zekâ ile üretilmiş temsilî görsellerdir.</p>
-  <p class="not">Çubuk fotoğrafları (Wikimedia Commons):
-    <a href="https://commons.wikimedia.org/wiki/File:Y%C4%B1ld%C4%B1r%C4%B1mel%C3%B6ren_K%C3%B6y%C3%BC_Drone_G%C3%B6r%C3%BCnt%C3%BCs%C3%BC.jpg">Yıldırımelören – Alikaanunal</a> (kaydırma sahnesinde yapay zekâ ile hareketlendirildi),
-    <a href="https://commons.wikimedia.org/wiki/File:Ankara_Cubuk_Karagol.jpg">Karagöl – Hidayetgoktas</a>,
-    <a href="https://commons.wikimedia.org/wiki/File:Uzaklarda_arama,_g%C3%BCzellikler_yan%C4%B1_ba%C5%9F%C4%B1nda.jpg">Yayla göleti – Cansu Özdemir</a>;
-    lisans <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.tr">CC BY-SA 4.0</a>.</p>
+  <p class="not">Çubuk fotoğrafları: Gargarapalvin, Wikimedia Commons —
+    <a href="https://commons.wikimedia.org/wiki/File:Ye%C5%9Fil_%C3%87ubuk_Park%C4%B1_01.jpg">Yeşil Çubuk Parkı 01</a>,
+    <a href="https://commons.wikimedia.org/wiki/File:Ye%C5%9Fil_%C3%87ubuk_Park%C4%B1_05.jpg">Yeşil Çubuk Parkı 05</a>,
+    <a href="https://commons.wikimedia.org/wiki/File:%C3%87ubuk,_Ankara_(09.12.2026)_30.jpg">Çubuk tarihî evler</a>;
+    lisans <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.tr">CC BY-SA 4.0</a>. Kaydırma sahnesinde fotoğraflar yakınlaştırılarak kullanıldı.</p>
 </footer>
 
 <script src="ayar.js"></script>

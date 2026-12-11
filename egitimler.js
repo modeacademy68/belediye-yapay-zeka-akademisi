@@ -166,6 +166,8 @@
         <div><h3><span class="ok-sol" aria-hidden="true"></span>Önce bunlar</h3>${on.length ? on.map(kursCip).join('') : '<p>Önkoşulu yok; doğrudan başlayabilirsin.</p>'}</div>
         <div><h3><span class="ok-sag" aria-hidden="true"></span>Bitirince açılanlar</h3>${ac.length ? ac.map(kursCip).join('') : '<p>Bu dalın son basamağı.</p>'}</div>
       </div>
+      <h3 class="kc-alt">Yer aldığı kurs grupları <span>${(kgYer[id] || []).length}</span></h3>
+      <ul class="kc-rotalar">${(kgYer[id] || []).map((y) => `<li><button type="button" data-kg="${y.gi}"><i style="background:var(--turuncu)"></i><span><b>${y.g.ad}</b><small>${y.g.k.length} kursun ${y.n + 1}. sırası${y.n ? ' · önce: ' + K[y.g.k[y.n - 1]].ad : ' · ilk kurs'}</small></span></button></li>`).join('')}</ul>
       <h3 class="kc-alt">Yer aldığı meslek rotaları <span>${yerler.length}</span></h3>
       <ul class="kc-rotalar">${yerler.map((y) => `<li><button type="button" data-rota="${y.gi}-${y.di}-${y.ri}"><i style="background:${y.g.renk}"></i><span><b>${y.r.ad}</b><small>${y.g.kisa} › ${y.d.ad} · ${y.r.kur}. kur · ${y.n + 1}. sırada</small></span></button></li>`).join('')}</ul>
       <a class="dugme kc-basvur" href="basvuru.html?kurs=${id}">Bu kursa başvur</a>`;
@@ -189,10 +191,38 @@
     if (e.target === cekmece || e.target.closest('#kcKapat')) return cekmeceKapat();
     const k = e.target.closest('[data-kurs]');
     if (k) return kursAc(k.dataset.kurs);
+    const kgb = e.target.closest('[data-kg]');
+    if (kgb) return kgAc(+kgb.dataset.kg);
     const r = e.target.closest('[data-rota]');
     if (r) { const [a, b, c] = r.dataset.rota.split('-').map(Number); rotaAc(a, b, c); }
   });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { cekmeceKapat(); araSonuc.hidden = true; } });
+
+  /* Kurs grupları (sıralı) */
+  const KG = E.kursGruplari || [];
+  const kgYer = {};
+  KG.forEach((g, gi) => g.k.forEach((id, n) => (kgYer[id] = kgYer[id] || []).push({ g, gi, n })));
+  const kgIzgara = $('#kgIzgara');
+  kgIzgara.innerHTML = KG.map((g, gi) => {
+    const ders = g.k.reduce((t, id) => t + (K[id].ders || 0), 0);
+    return `<details class="kg-kart" id="kg-${g.id}"${gi < 3 ? ' open' : ''}>
+      <summary><span class="kg-bas"><b>${g.ad}</b><small>${g.k.length} kurs · ${ders.toLocaleString('tr-TR')} ders · ${g.yas} yaş</small></span></summary>
+      <p class="kg-ozet">${g.ozet}</p>
+      <ol class="kg-liste">${g.k.map((id, n) => `<li><button type="button" data-kurs="${id}"><span class="kg-no">${n + 1}</span><span class="kg-resim">${gorsel(id)}</span><span class="kg-ad"><b>${K[id].ad}</b><small>${dersYazi(K[id])}${(kgYer[id] || []).length > 1 ? ' · ' + kgYer[id].length + ' grupta' : ''}</small></span></button></li>`).join('')}</ol>
+    </details>`;
+  }).join('');
+  kgIzgara.addEventListener('click', (e) => { const b = e.target.closest('[data-kurs]'); if (b) kursAc(b.dataset.kurs); });
+  $('#kgTum').addEventListener('click', (e) => {
+    const ac = e.currentTarget.textContent === 'Tümünü aç';
+    $('.kg-kart', kgIzgara).forEach((d) => (d.open = ac));
+    e.currentTarget.textContent = ac ? 'Tümünü kapat' : 'Tümünü aç';
+  });
+  function kgAc(gi) {
+    const d = $('#kg-' + KG[gi].id); if (!d) return;
+    cekmeceKapat(); d.open = true;
+    d.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    d.classList.remove('parla'); void d.offsetWidth; d.classList.add('parla');
+  }
 
   /* Arama */
   const ara = $('#kursAra');

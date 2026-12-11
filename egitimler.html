@@ -34,7 +34,7 @@
 <section class="eh-acilis">
   <div class="kap">
     <p class="ust-etiket">Eğitim haritası</p>
-    <h1>Bir alan seç, dallarını aç,<br>yolunu sırayla yürü.</h1>
+    <h1>Bir grup seç, dallarını aç,<br>yolunu sırayla yürü.</h1>
     <p class="eh-giris">Her eğitim grubu dallara, her dal meslek rotalarına ayrılır. Bir rotayı açınca hangi kursu hangi sırayla alacağını, bir kursa tıklayınca da hangi kursların önünü açtığını görürsün.</p>
     <dl class="eh-sayilar" id="ehSayilar"></dl>
     <label class="eh-ara">
@@ -42,6 +42,21 @@
       <input id="kursAra" type="search" placeholder="Kurs ya da meslek ara: Python, Blender, NLP…" autocomplete="off">
       <ul id="araSonuc" class="eh-ara-sonuc" hidden></ul>
     </label>
+  </div>
+</section>
+
+<!-- Kurs grupları -->
+<section id="kurs-gruplari" class="eh-kg">
+  <div class="kap">
+    <div class="eh-kg-ust">
+      <div>
+        <p class="ust-etiket koyu">Kurs grupları</p>
+        <h2 class="bolum-baslik">17 grup, sıralı kurslar</h2>
+        <p class="eh-kg-giris">Bir grubu aç, kursları hangi sırayla alacağını gör. Bir kursa tıklayınca önkoşullarını, açtığı kursları ve yer aldığı diğer grupları görürsün.</p>
+      </div>
+      <button type="button" class="gp-hepsi" id="kgTum">Tümünü aç</button>
+    </div>
+    <div class="kg-izgara" id="kgIzgara"></div>
   </div>
 </section>
 

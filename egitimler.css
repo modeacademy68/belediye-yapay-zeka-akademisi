@@ -222,3 +222,35 @@ code,.kd-kod,.kd-cikti{font-family:ui-monospace,"Cascadia Code",Consolas,monospa
   .kd-xp{width:100%}
   .kc-kutu{padding:20px 18px 32px}
 }
+
+/* Kurs grupları */
+.eh-kg{padding:80px 0 40px;background:var(--sis)}
+.eh-kg-ust{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+.eh-kg-giris{color:var(--soluk);max-width:620px;margin-top:10px}
+.kg-izgara{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:32px;align-items:start}
+.kg-kart{background:#fff;border-radius:18px;box-shadow:0 10px 30px rgba(20,33,61,.06);border:1.5px solid transparent;scroll-margin-top:110px}
+.kg-kart.parla{animation:kgParla 1.6s ease}
+@keyframes kgParla{0%,60%{border-color:var(--turuncu);box-shadow:0 0 0 6px rgba(242,140,40,.25)}}
+.kg-kart>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:16px 18px}
+.kg-kart>summary::-webkit-details-marker{display:none}
+.kg-kart>summary::after{content:"";margin-left:auto;flex:none;width:9px;height:9px;border-right:2.5px solid var(--gece);border-bottom:2.5px solid var(--gece);transform:rotate(45deg);transition:transform .25s}
+.kg-kart[open]>summary::after{transform:rotate(225deg)}
+.kg-bas{display:grid;gap:2px}
+.kg-bas b{font:800 1.08rem/1.2 var(--bas);color:var(--gece)}
+.kg-bas small{color:var(--soluk);font-size:.84rem}
+.kg-ozet{padding:0 18px 10px;color:var(--soluk);font-size:.9rem}
+.kg-liste{list-style:none;padding:0 12px 14px;display:grid;gap:4px}
+.kg-liste li{position:relative}
+.kg-liste li:not(:last-child)::after{content:"";position:absolute;left:21px;top:38px;bottom:-12px;width:2px;background:#dbe3f0}
+.kg-liste button{font:inherit;color:inherit;background:none;border:0;text-align:left;cursor:pointer;width:100%;display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:10px;align-items:center;padding:7px 6px;border-radius:10px}
+.kg-liste button:hover,.kg-liste button:focus-visible{background:var(--sis)}
+.kg-liste button:focus-visible{outline:2px solid var(--turuncu)}
+.kg-no{position:relative;z-index:1;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--sis);border:1.5px solid #cdd7ea;font:700 .85rem var(--bas);color:var(--gece)}
+.kg-resim{width:56px;aspect-ratio:16/9;border-radius:6px;overflow:hidden;background:var(--sis);display:grid;place-items:center}
+.kg-resim img{width:100%;height:100%;object-fit:cover}
+.kg-resim .kurs-simge{font-size:.7rem}
+.kg-ad{display:grid;min-width:0}
+.kg-ad b{font-weight:600;font-size:.93rem;line-height:1.25;color:var(--murekkep)}
+.kg-ad small{color:var(--soluk);font-size:.8rem}
+@media (max-width:1100px){.kg-izgara{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.kg-izgara{grid-template-columns:minmax(0,1fr)}.eh-kg{padding:56px 0 24px}}
