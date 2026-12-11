@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Başvuru · Çubuk Gençlik Bilişim Atölyesi</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="stil.css">
+<link rel="stylesheet" href="alt-sayfa.css">
+<style>
+.bv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:40px;align-items:start}
+.bv-form{background:#fff;color:var(--murekkep);border-radius:24px;padding:30px;display:grid;gap:16px;box-shadow:0 20px 60px rgba(0,0,0,.2)}
+.bv-form label{display:grid;gap:6px;font-weight:600;font-size:.95rem}
+.bv-form input,.bv-form select{width:100%;min-width:0;font:500 1rem var(--gov);padding:12px 14px;border:1.5px solid #d5deea;border-radius:10px;background:#fff;color:inherit}
+.bv-form input:focus,.bv-form select:focus{outline:none;border-color:var(--turuncu)}
+.bv-iki{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.bv-form .not{font-size:.85rem;color:var(--soluk)}
+.bv-form button{font:700 1.05rem var(--gov);border:0;border-radius:12px;padding:15px;background:var(--turuncu);color:var(--gece);cursor:pointer}
+.bv-tamam{text-align:center;padding:30px 10px}
+.bv-tamam b{display:block;font:800 1.6rem var(--bas);margin-bottom:8px}
+.bv-adim{list-style:none;display:grid;gap:14px;margin-top:30px}
+.bv-adim li{display:flex;gap:14px;align-items:flex-start}
+.bv-adim i{font-style:normal;flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--turuncu);color:var(--gece);font:800 1rem var(--bas)}
+.bv-adim span{color:var(--bulut)}
+.bv-adim b{color:#fff;display:block}
+@media (max-width:820px){.bv{grid-template-columns:minmax(0,1fr)}.bv-iki{grid-template-columns:1fr}}
+</style>
+</head>
+<body class="alt-sayfa">
+
+<div class="taslak-serit">Çubuk Belediyesine sunulmak üzere hazırlanmış öneri taslağıdır. Form örnektir, bilgi göndermez.</div>
+
+<header class="ust dolu as-ust">
+  <a class="amblem" href="index.html" aria-label="Ana sayfaya dön">
+    <span class="amblem-logo"><img src="img/cubuk-logo.webp" alt="" width="191" height="200"></span>
+    <span class="amblem-yazi"><b>Çubuk</b><span class="uzun"> Gençlik Bilişim Atölyesi</span></span>
+  </a>
+  <nav class="menu" aria-label="Sayfalar">
+    <a href="egitimler.html">Eğitim haritası</a>
+    <a href="robot-atolyesi.html">Robot atölyesi</a>
+    <a href="proje-ussu.html">Proje Üssü</a>
+    <a href="egitmen.html">Eğitmenler</a>
+  </nav>
+</header>
+
+<main>
+<section class="as-acilis">
+  <div class="kap bv">
+    <div>
+      <p class="ust-etiket">Ücretsiz başvuru</p>
+      <h1>Çubuk’un bilişim atölyesine katıl.</h1>
+      <p class="as-giris">10–18 yaş arası Çubuklu gençler için. Başvurunu yap, seviyene uygun eğitim grubuna yerleştirilelim.</p>
+      <ol class="bv-adim">
+        <li><i>1</i><div><b>Başvur</b><span>Formu öğrenci ya da veli doldurur.</span></div></li>
+        <li><i>2</i><div><b>Seviye belirleme</b><span>Kısa bir tanışma ile Seyyah ya da Kaşif basamağından başlarsın.</span></div></li>
+        <li><i>3</i><div><b>Grubuna katıl</b><span>Eğitmenin ve ders akışın hazır; ilk ders aynı hafta.</span></div></li>
+      </ol>
+    </div>
+    <form class="bv-form" id="bvForm" novalidate>
+      <div class="bv-iki">
+        <label>Öğrencinin adı soyadı<input name="ad" required autocomplete="name"></label>
+        <label>Yaş<input name="yas" type="number" min="10" max="18" required></label>
+      </div>
+      <label>Okulu<input name="okul" placeholder="Ör. Çubuk Anadolu Lisesi"></label>
+      <label>İlgilendiği eğitim
+        <select name="kurs" id="bvKurs"><option value="">Seçiniz</option></select>
+      </label>
+      <div class="bv-iki">
+        <label>Veli adı soyadı<input name="veli" required></label>
+        <label>Veli telefonu<input name="tel" type="tel" required placeholder="05xx xxx xx xx"></label>
+      </div>
+      <p class="not">Bu sayfa öneri taslağıdır; form hiçbir yere bilgi göndermez.</p>
+      <button type="submit">Başvuruyu gönder</button>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="alt">
+  <img class="alt-logo" src="img/cubuk-logo.webp" alt="Çubuk Belediyesi logosu" width="191" height="200" loading="lazy">
+  <p>Çubuk Belediyesi · Gençlik Bilişim Atölyesi</p>
+</footer>
+
+<script src="egitim-veri.js"></script>
+<script>
+(() => {
+  const E = window.EGITIM; const sec = document.getElementById('bvKurs');
+  const istenen = new URLSearchParams(location.search).get('kurs');
+  sec.innerHTML += E.gruplar.map((g) => `<optgroup label="${g.ad}">${[...new Set(g.dallar.flatMap((d) => d.rotalar.flatMap((r) => r.k)))].filter((id) => !E.kurslar[id].plan).map((id) => `<option value="${id}"${id === istenen ? ' selected' : ''}>${E.kurslar[id].ad}</option>`).join('')}</optgroup>`).join('');
+  const f = document.getElementById('bvForm');
+  f.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!f.checkValidity()) { f.reportValidity(); return; }
+    f.innerHTML = '<div class="bv-tamam"><b>Teşekkürler!</b><p>Bu bir örnek formdur; gerçek sistemde başvurunuz atölye ekibine iletilir ve veliye kısa mesajla dönüş yapılır.</p><p style="margin-top:16px"><a class="bag" href="egitimler.html">Eğitim haritasına dön</a></p></div>';
+  });
+})();
+</script>
+</body>
+</html>

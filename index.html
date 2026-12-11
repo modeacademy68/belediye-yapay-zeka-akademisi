@@ -20,21 +20,25 @@
     <span class="amblem-yazi"><b>Çubuk</b> Belediyesi</span>
   </a>
   <nav class="menu" aria-label="Sayfa bölümleri">
-    <a href="#egitimler">Kurs yolları</a>
+    <a href="egitimler.html">Eğitim haritası</a>
     <a href="#ornek">Örnek dersler</a>
-    <a href="#yaris">Robot yarışları</a>
-    <a href="#ussu">Proje Üssü</a>
+    <a href="robot-atolyesi.html">Robot atölyesi</a>
+    <a href="proje-ussu.html">Proje Üssü</a>
     <a href="#egitmen">Eğitmenler</a>
     <a href="#takvim">Takvim</a>
   </nav>
-  <a class="dugme dugme-kucuk" href="https://modeacademy.tr/atolyeler/#/panel/kurs-gruplari">Başvur</a>
+  <a class="dugme dugme-kucuk" href="basvuru.html">Başvur</a>
 </header>
 
 <main>
 
 <!-- 1. Açılış: Çubuk + temsilî başkan -->
 <section id="acilis" class="acilis">
-  <img class="acilis-zemin" src="img/cubuk-koy.webp" alt="Çubuk, Yıldırımelören köyünün havadan görünümü">
+  <div class="sokak acilis-zemin" role="img" aria-label="Çubuk’tan görüntüler: Yıldırımelören, Karagöl ve yayla göleti">
+    <img src="img/cubuk-koy.webp" alt="">
+    <img src="img/karagol.webp" alt="" loading="lazy">
+    <img src="img/yayla-golet.webp" alt="" loading="lazy">
+  </div>
   <div class="acilis-perde" aria-hidden="true"></div>
 
   <div class="acilis-izgara">
@@ -44,7 +48,7 @@
       <p class="acilis-alt">10–18 yaş arası tüm Çubuklu gençlere ücretsiz online bilişim eğitimi. Lise öğrencilerine TEKNOFEST, TÜBİTAK ve üniversite yolunda mentörlü hazırlık.</p>
       <div class="acilis-dugmeler">
         <a class="dugme" href="#egitimler">Alanını seç</a>
-        <a class="bag bag-acik" href="https://modeacademy.tr/atolyeler/#/panel/kurs-gruplari">Hemen başvur</a>
+        <a class="bag bag-acik" href="basvuru.html">Hemen başvur</a>
       </div>
       <ul class="sayilar">
         <li><b>6</b><span>alan, 34 kurs</span></li>
@@ -58,6 +62,22 @@
       <img class="baskan-img" id="baskanImg" src="img/baskan-temsili.webp" alt="Belediye başkanını temsil eden görsel" width="572" height="1400">
       <figcaption class="baskan-not">Temsilî görsel</figcaption>
     </figure>
+  </div>
+</section>
+
+<!-- Ulusal hedef -->
+<section class="hedef" aria-labelledby="hedefBaslik">
+  <div class="kap hedef-izgara">
+    <div>
+      <p class="ust-etiket">Ulusal Yapay Zekâ Okuryazarlığı</p>
+      <h2 id="hedefBaslik">Çubuk, Türkiye’nin yapay zekâ hedefinde yerini alıyor.</h2>
+    </div>
+    <ul class="hedef-sayilar">
+      <li><b>81</b><span>ilde atölye</span></li>
+      <li><b>5 milyon</b><span>vatandaşa eğitim, iki yılda</span></li>
+      <li><b>10 bin</b><span>ileri düzey yapay zekâ uzmanı</span></li>
+      <li><b>100 bin</b><span>uygulama profesyoneli</span></li>
+    </ul>
   </div>
 </section>
 
@@ -106,7 +126,7 @@
     <h2 class="bolum-baslik">Derslerin içine<br>bir göz at.</h2>
     <p class="bolum-giris acik">Kısa video anlatım, hemen ardından pratik ödev ve sanal laboratuvar. İlerleme, puan ve sertifika takibi tek ekranda.</p>
     <div class="ornek-izgara" id="ornekIzgara"></div>
-    <p class="ornek-not">Ders sayfaları Mode Academy hesabıyla giriş yapınca açılır.</p>
+    <p class="ornek-not">Bir kursa tıkla, eğitim haritasında yerini ve sırasını gör. Ders ekranını haritanın sonunda deneyebilirsin.</p>
   </div>
 </section>
 
@@ -169,7 +189,7 @@
     <div>
       <p class="ust-etiket">Proje Üssü</p>
       <h2 class="bolum-baslik">Fikrin dosyada<br>kalmasın.</h2>
-      <p class="bolum-giris acik">Mode Academy’nin proje ve yarışma merkezi. Lise takımları fikirden başvuru dosyasına, prototipten jüri sunumuna kadar burada ilerler.</p>
+      <p class="bolum-giris acik">Atölyemizin proje ve yarışma merkezi. Lise takımları fikirden başvuru dosyasına, prototipten jüri sunumuna kadar burada ilerler.</p>
       <ul class="ussu-liste">
         <li><b>20 modüllük Akademi</b><span>Problemden posterine, her adımda bir çıktı.</span></li>
         <li><b>Takım odası</b><span>Kaptan, üyeler, danışman ve mentör; plan, görev ve karar günlüğü.</span></li>
@@ -177,8 +197,8 @@
         <li><b>Mentör desteği</b><span>Rapor geri bildirimi, sunum ve jüri hazırlığı.</span></li>
       </ul>
       <div class="acilis-dugmeler">
-        <a class="dugme" href="https://modeacademy.tr/proje-ussu">Proje Üssü’ne git</a>
-        <a class="bag bag-acik" href="https://modeacademy.tr/proje-ussu/panel/fikirler">Yarışmaları gör</a>
+        <a class="dugme" href="proje-ussu.html">Proje Üssü’ne git</a>
+        <a class="bag bag-acik" href="proje-ussu.html#alanlar">Proje alanları</a>
       </div>
     </div>
     <figure class="ussu-gorsel"><img src="img/yaris/hero-us.webp" alt="Uçan adalarda proje geliştiren gençler ve robot: Proje Üssü" loading="lazy"></figure>
@@ -225,11 +245,11 @@
       <div class="egitmen-kart egitmen-koyu">
         <h3>Nasıl eğitmen olunur?</h3>
         <ol>
-          <li><b>Kayıt ol</b><span>modeacademy.tr’de hesap aç.</span></li>
+          <li><b>Kayıt ol</b><span>Atölye sayfasından eğitmen hesabı aç.</span></li>
           <li><b>Belediye onayı</b><span>Belediye eğitmen yetkisini tanımlar.</span></li>
           <li><b>Atölyeni aç</b><span>Dersini kur, öğrencilerin başvursun.</span></li>
         </ol>
-        <a class="dugme" href="https://modeacademy.tr/atolyeler/">Eğitmen girişi</a>
+        <a class="dugme" href="egitmen.html">Örnek eğitmen sayfası</a>
       </div>
     </div>
   </div>
@@ -270,7 +290,7 @@
   <img class="kapanis-zemin" src="img/karagol.webp" alt="" aria-hidden="true" loading="lazy">
   <div class="kap">
     <h2>Çubuk’un geleceğini<br>birlikte kodlayalım.</h2>
-    <a class="dugme" href="https://modeacademy.tr/atolyeler/#/panel/kurs-gruplari">Ücretsiz başvur</a>
+    <a class="dugme" href="basvuru.html">Ücretsiz başvur</a>
   </div>
 </section>
 
@@ -286,8 +306,8 @@
 
 <footer class="alt">
   <img class="alt-logo" src="img/cubuk-logo.webp" alt="Çubuk Belediyesi logosu" width="191" height="200" loading="lazy">
-  <p>Çubuk Belediyesi × Mode Academy · Her Şehrimize Online Bilişim Atölyesi</p>
-  <p class="not">Bu sayfa Çubuk Belediyesine sunulmak üzere Mode Academy tarafından hazırlanmış öneri taslağıdır; belediyenin onayı olmadan yayınlanamaz. Başkan görseli temsilîdir ve yapay zekâ ile üretilmiştir; gerçek bir kişiyi göstermez. Öğrenci görselleri yapay zekâ ile üretilmiş temsilî görsellerdir.</p>
+  <p>Çubuk Belediyesi · Gençlik Bilişim Atölyesi</p>
+  <p class="not">Bu sayfa Çubuk Belediyesine sunulmak üzere hazırlanmış öneri taslağıdır; belediyenin onayı olmadan yayınlanamaz. Başkan görseli temsilîdir ve yapay zekâ ile üretilmiştir; gerçek bir kişiyi göstermez. Öğrenci görselleri yapay zekâ ile üretilmiş temsilî görsellerdir.</p>
   <p class="not">Çubuk fotoğrafları (Wikimedia Commons):
     <a href="https://commons.wikimedia.org/wiki/File:Y%C4%B1ld%C4%B1r%C4%B1mel%C3%B6ren_K%C3%B6y%C3%BC_Drone_G%C3%B6r%C3%BCnt%C3%BCs%C3%BC.jpg">Yıldırımelören – Alikaanunal</a> (kaydırma sahnesinde yapay zekâ ile hareketlendirildi),
     <a href="https://commons.wikimedia.org/wiki/File:Ankara_Cubuk_Karagol.jpg">Karagöl – Hidayetgoktas</a>,
@@ -296,6 +316,7 @@
 </footer>
 
 <script src="ayar.js"></script>
+<script src="egitim-veri.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script>window.KARE_SAYISI = 120;</script>

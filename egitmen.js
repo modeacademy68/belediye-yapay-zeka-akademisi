@@ -19,7 +19,7 @@
       </div>
       <div class="eg-dolu"><i style="width:${(a.dolu / a.kontenjan) * 100}%"></i></div>
       <ol class="eg-akis">${kurslar.map((k, i) => `<li><img src="img/yol/${k.g}.webp" alt="" loading="lazy"><span><em>${i + 1}. ders</em>${k.ad}</span></li>`).join('')}</ol>
-      <a class="bag" href="https://modeacademy.tr/atolyeler/">Atölyeye başvur</a>
+      <a class="bag" href="basvuru.html">Atölyeye başvur</a>
     </article>`;
   }).join('');
 

@@ -18,7 +18,9 @@
   }));
 
   /* Alanlara göre sıralı kurs yolları */
-  const KURS = 'https://modeacademy.tr/course/';
+  const EK = (window.EGITIM && window.EGITIM.kurslar) || {};
+  const kursAnahtar = (g) => Object.keys(EK).find((k) => EK[k].g === String(g));
+  const kursBag = (k) => { const a = kursAnahtar(k.g); return a ? 'egitimler.html#kurs=' + a : 'egitimler.html'; };
   const yollar = A.yollar || [];
   const sekme = document.getElementById('alanSekme');
   const panel = document.getElementById('yolPanel');
@@ -32,7 +34,7 @@
       </div>
       <ol class="adimlar">${y.kurslar.map((k, n) => `
         <li class="adim">
-          <a href="${KURS}${k.slug}" target="_blank" rel="noopener">
+          <a href="${kursBag(k)}">
             <span class="adim-no">${n + 1}</span>
             <span class="adim-gorsel"><img src="img/yol/${k.g}.webp" alt="" loading="lazy"></span>
             <span class="adim-seviye s-${k.seviye === 'Başlangıç' ? 1 : k.seviye === 'Orta' ? 2 : 3}">${k.seviye}</span>
@@ -40,7 +42,7 @@
           </a>
         </li>`).join('')}
       </ol>
-      <p class="yol-alt"><span>Sıra önemli: her kurs bir sonrakinin temelidir.</span> <a class="bag" href="https://modeacademy.tr/courses">Tüm kurslar</a></p>`;
+      <p class="yol-alt"><span>Sıra önemli: her kurs bir sonrakinin temelidir.</span> <a class="bag" href="egitimler.html">Eğitim haritasının tamamı</a></p>`;
     if (!ilk && window.gsap && !azHareket) gsap.from(panel.querySelectorAll('.adim'), { opacity: 0, x: -24, duration: 0.4, stagger: 0.05, ease: 'power2.out' });
   }
   sekme.addEventListener('click', (e) => {
@@ -53,7 +55,7 @@
 
   /* Örnek dersler ve yarışlar */
   document.getElementById('ornekIzgara').innerHTML = (A.ornekDersler || []).map((o) => `
-    <a class="ornek-kart" href="${o.url}" target="_blank" rel="noopener">
+    <a class="ornek-kart" href="${o.url}">
       <span class="ornek-ekran"><img src="img/ornek/${o.img}.webp" alt="${o.ad} dersinden bir ekran" loading="lazy"><i class="ornek-oynat" aria-hidden="true"></i></span>
       <span class="ornek-etiket">${o.etiket}</span>
       <b>${o.ad}</b><span class="ornek-ders">${o.ders}</span>
@@ -104,13 +106,31 @@
     satirYaz();
   });
 
+  /* Yürüyüş: konuşma ilk kez okunurken başkan yürür, Çubuk görüntüleri akar */
+  const acilisEl = document.getElementById('acilis');
+  let yuruTl = null;
+  function yuruBasla() {
+    acilisEl.classList.remove('durdu');
+    if (!window.gsap || azHareket || yuruTl) return;
+    yuruTl = gsap.timeline({ repeat: -1 })
+      .to('#baskanImg', { y: -12, rotation: 1.4, duration: 0.32, ease: 'sine.out' })
+      .to('#baskanImg', { y: 0, rotation: 0, duration: 0.32, ease: 'sine.in' })
+      .to('#baskanImg', { y: -12, rotation: -1.4, duration: 0.32, ease: 'sine.out' })
+      .to('#baskanImg', { y: 0, rotation: 0, duration: 0.32, ease: 'sine.in' });
+  }
+  function yuruDur() {
+    acilisEl.classList.add('durdu');
+    if (yuruTl) { yuruTl.kill(); yuruTl = null; gsap.to('#baskanImg', { y: 0, rotation: 0, duration: 0.4 }); }
+  }
+
   function satirYaz() {
     const sira = satirNo % satirlar.length;
     const metin = satirlar[sira];
     satirNo++;
     const sesle = sesli && !acilisBitti;
     let yaziBitti = false, sesBitti = !sesle;
-    const ilerle = () => { if (yaziBitti && sesBitti) sonrakiZaman = setTimeout(satirYaz, sesle ? 700 : 2600); };
+    if (satirNo === 1) yuruBasla();
+    const ilerle = () => { if (!(yaziBitti && sesBitti)) return; if (sira === satirlar.length - 1) yuruDur(); sonrakiZaman = setTimeout(satirYaz, sesle ? 700 : 2600); };
     if (sesle) konus(metin, () => { sesBitti = true; if (sira === satirlar.length - 1) acilisBitti = true; ilerle(); });
     if (azHareket) { balonYazi.textContent = metin; yaziBitti = true; ilerle(); return; }
     let i = 0;
@@ -147,10 +167,10 @@
   /* Başkan sahneye girer, sonra hafifçe nefes alır gibi salınır */
   const baskanImg = document.getElementById('baskanImg');
   gsap.timeline({ delay: 0.3 })
-    .from('#baskan', { y: 120, opacity: 0, duration: 1.1, ease: 'power3.out' })
+    .from('#baskan', { x: 220, opacity: 0, duration: 1.6, ease: 'power2.out' })
     .from('.acilis-metin > *', { y: 30, opacity: 0, duration: 0.7, stagger: 0.08, ease: 'power2.out' }, 0.1)
     .to(balon, { opacity: 1, duration: 0.4, onStart: satirYaz }, 0.9);
-  gsap.to(baskanImg, { rotation: 0.8, y: -6, duration: 2.6, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+  yuruBasla();
   gsap.to(balon, { y: -8, duration: 3, ease: 'sine.inOut', yoyo: true, repeat: -1 });
 
   // Fare ile hafif derinlik (masaüstü)
