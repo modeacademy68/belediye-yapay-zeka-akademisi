@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Çubuk Gençlik Bilişim Atölyesi · Öneri taslağı</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+
+<div class="taslak-serit">Çubuk Belediyesine sunulmak üzere hazırlanmış öneri taslağıdır.</div>
+
+<header class="ust">
+  <a class="amblem" href="#acilis" aria-label="Çubuk Belediyesi ana sayfa">
+    <span class="amblem-isaret" id="logoKucuk" aria-hidden="true">
+      <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 3"/><text x="20" y="25" text-anchor="middle" font-size="11" fill="currentColor" font-family="sans-serif">logo</text></svg>
+    </span>
+    <span class="amblem-yazi"><b>Çubuk</b> Belediyesi</span>
+  </a>
+  <nav class="menu" aria-label="Sayfa bölümleri">
+    <a href="#egitimler">Kurs yolları</a>
+    <a href="#ornek">Örnek dersler</a>
+    <a href="#yaris">Robot yarışları</a>
+    <a href="#ussu">Proje Üssü</a>
+    <a href="#egitmen">Eğitmenler</a>
+    <a href="#takvim">Takvim</a>
+  </nav>
+  <a class="dugme dugme-kucuk" href="https://modeacademy.tr/atolyeler/#/panel/kurs-gruplari">Başvur</a>
+</header>
+
+<main>
+
+<!-- 1. Açılış: Çubuk + temsilî başkan -->
+<section id="acilis" class="acilis">
+  <img class="acilis-zemin" src="img/cubuk-koy.webp" alt="Çubuk, Yıldırımelören köyünün havadan görünümü">
+  <div class="acilis-perde" aria-hidden="true"></div>
+
+  <div class="acilis-izgara">
+    <div class="acilis-metin">
+      <p class="ust-etiket">Çubuk Gençlik Bilişim Atölyesi</p>
+      <h1>Fikrin Çubuk’tan,<br><em>sahnen Türkiye.</em></h1>
+      <p class="acilis-alt">10–18 yaş arası tüm Çubuklu gençlere ücretsiz online bilişim eğitimi. Lise öğrencilerine TEKNOFEST, TÜBİTAK ve üniversite yolunda mentörlü hazırlık.</p>
+      <div class="acilis-dugmeler">
+        <a class="dugme" href="#egitimler">Alanını seç</a>
+        <a class="bag bag-acik" href="https://modeacademy.tr/atolyeler/#/panel/kurs-gruplari">Hemen başvur</a>
+      </div>
+      <ul class="sayilar">
+        <li><b>6</b><span>alan, 34 kurs</span></li>
+        <li><b>10–18</b><span>yaş arası</span></li>
+        <li><b>%100</b><span>ücretsiz</span></li>
+      </ul>
+    </div>
+
+    <figure class="baskan" id="baskan">
+      <div class="balon" id="balon" aria-live="polite"><span id="balonYazi"></span></div>
+      <img class="baskan-img" id="baskanImg" src="img/baskan-temsili.webp" alt="Belediye başkanını temsil eden görsel" width="572" height="1400">
+      <figcaption class="baskan-not">Temsilî görsel</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- Eğitim şeridi -->
+<div class="serit" aria-hidden="true">
+  <div class="serit-ic">
+    <span>Yapay Zekâ</span><span>Python</span><span>Veri Bilimi</span><span>Unreal Engine</span><span>Endüstriyel Tasarım</span><span>Oyun Geliştirme</span><span>Blender 3B</span><span>Robotik Kodlama</span><span>Makine Öğrenmesi</span><span>TEKNOFEST</span><span>TÜBİTAK 2204-A</span>
+    <span>Yapay Zekâ</span><span>Python</span><span>Veri Bilimi</span><span>Unreal Engine</span><span>Endüstriyel Tasarım</span><span>Oyun Geliştirme</span><span>Blender 3B</span><span>Robotik Kodlama</span><span>Makine Öğrenmesi</span><span>TEKNOFEST</span><span>TÜBİTAK 2204-A</span>
+  </div>
+</div>
+
+<!-- 2. Kaydırmayla oynayan sahne -->
+<section id="yolculuk" class="yolculuk" data-rehber="yolculuk">
+  <div class="yolculuk-cerceve">
+    <canvas id="kareTuval" class="kare-tuval" aria-hidden="true"></canvas>
+    <img class="kare-yedek" src="img/genc.webp" alt="Akşam saatinde odasında dron üzerinde çalışan bir lise öğrencisi">
+    <div class="yolculuk-perde" aria-hidden="true"></div>
+    <div class="yolculuk-metinler">
+      <p class="ym" data-i="0"><span>Çubuk’un vadilerinde</span> her akşam ışıklar yanıyor.</p>
+      <p class="ym" data-i="1"><span>O pencerelerin birinde</span> TEKNOFEST’e gidecek takımın kaptanı oturuyor.</p>
+      <p class="ym ym-buyuk" data-i="2">Atölye artık onun odasında.</p>
+    </div>
+    <div class="ilerleme" aria-hidden="true"><i id="ilerlemeCubuk"></i></div>
+  </div>
+</section>
+
+<!-- 3. Alanlara göre sıralı kurs yolları -->
+<section id="egitimler" class="egitimler" data-rehber="egitimler">
+  <div class="kap">
+    <div class="bolum-ust">
+      <div>
+        <p class="ust-etiket koyu">Kurs yolları</p>
+        <h2 class="bolum-baslik">Alanını seç,<br>yolunu adım adım izle.</h2>
+      </div>
+      <p class="bolum-giris">Her alan, başlangıçtan ileri seviyeye sıralanmış kurslardan oluşur. Bir kursu bitirince sıradakine geçersin; her kurs sertifikayla biter.</p>
+    </div>
+    <div class="alan-sekme" role="tablist" aria-label="Alanlar" id="alanSekme"></div>
+    <div class="yol-panel" id="yolPanel" role="tabpanel" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- Örnek ders sayfaları -->
+<section id="ornek" class="ornek" data-rehber="ornek">
+  <div class="kap">
+    <p class="ust-etiket">Örnek dersler</p>
+    <h2 class="bolum-baslik">Derslerin içine<br>bir göz at.</h2>
+    <p class="bolum-giris acik">Kısa video anlatım, hemen ardından pratik ödev ve sanal laboratuvar. İlerleme, puan ve sertifika takibi tek ekranda.</p>
+    <div class="ornek-izgara" id="ornekIzgara"></div>
+    <p class="ornek-not">Ders sayfaları Mode Academy hesabıyla giriş yapınca açılır.</p>
+  </div>
+</section>
+
+<!-- 4. 16–18 yol haritası -->
+<section id="yol" class="yol" data-rehber="yol">
+  <div class="kap">
+    <p class="ust-etiket">16–18 yaş · Lise yol haritası</p>
+    <h2 class="bolum-baslik">Lise yılların<br>portfolyon olsun.</h2>
+    <ol class="yol-liste">
+      <li>
+        <span class="yol-no">01</span>
+        <h3>Öğren</h3>
+        <p>Python, yapay zekâ ve tasarım eğitimleriyle temelini kur. Her eğitim sertifikayla biter.</p>
+        <span class="yol-etiket">Atölyeler</span>
+      </li>
+      <li>
+        <span class="yol-no">02</span>
+        <h3>Üret</h3>
+        <p>Proje Üssü’nde takımını kur, mentörünle fikrini plana, planını prototipe dönüştür.</p>
+        <span class="yol-etiket">Proje Üssü</span>
+      </li>
+      <li>
+        <span class="yol-no">03</span>
+        <h3>Yarış</h3>
+        <p>TEKNOFEST lise kategorileri ve TÜBİTAK 2204-A’ya başvurudan jüri sunumuna kadar birlikte hazırlan.</p>
+        <span class="yol-etiket">TEKNOFEST · TÜBİTAK</span>
+      </li>
+      <li>
+        <span class="yol-no">04</span>
+        <h3>Yönlen</h3>
+        <p>Sertifikaların, proje dosyan ve mentör değerlendirmen üniversite ve meslek seçiminde seninle gelir.</p>
+        <span class="yol-etiket">Portfolyo</span>
+      </li>
+    </ol>
+    <div class="yol-gorseller">
+      <figure><img src="img/sunum.webp" alt="Jüri önünde yapay zekâ projesini sunan bir lise öğrencisi" loading="lazy"></figure>
+      <figure><img src="img/lise-takim.webp" alt="Atölyede yarışma dronu ve gezgin robotu test eden üç lise öğrencisi" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<!-- Robot yarışları -->
+<section id="yaris" class="yaris" data-rehber="yaris">
+  <div class="kap">
+    <div class="bolum-ust">
+      <div>
+        <p class="ust-etiket koyu">Robot ve araç yarışları</p>
+        <h2 class="bolum-baslik">Çubuk’un robotu<br>pistte yarışsın.</h2>
+      </div>
+      <p class="bolum-giris">Kurs yollarında öğrendiğini TEKNOFEST’in robot ve araç yarışmalarında sahaya taşı. Takımını Proje Üssü’nde kur, mentörünle hazırlan.</p>
+    </div>
+    <div class="yaris-izgara" id="yarisIzgara"></div>
+    <p class="takvim-not koyu-not">Başvuru tarihleri her yıl değişir; güncel takvim Proje Üssü’ndeki yarışma listesinde.</p>
+  </div>
+</section>
+
+<!-- Proje Üssü -->
+<section id="ussu" class="ussu" data-rehber="ussu">
+  <div class="kap ussu-izgara">
+    <div>
+      <p class="ust-etiket">Proje Üssü</p>
+      <h2 class="bolum-baslik">Fikrin dosyada<br>kalmasın.</h2>
+      <p class="bolum-giris acik">Mode Academy’nin proje ve yarışma merkezi. Lise takımları fikirden başvuru dosyasına, prototipten jüri sunumuna kadar burada ilerler.</p>
+      <ul class="ussu-liste">
+        <li><b>20 modüllük Akademi</b><span>Problemden posterine, her adımda bir çıktı.</span></li>
+        <li><b>Takım odası</b><span>Kaptan, üyeler, danışman ve mentör; plan, görev ve karar günlüğü.</span></li>
+        <li><b>Yarışma takvimi</b><span>TEKNOFEST, TÜBİTAK ve daha fazlası; her hafta güncellenir.</span></li>
+        <li><b>Mentör desteği</b><span>Rapor geri bildirimi, sunum ve jüri hazırlığı.</span></li>
+      </ul>
+      <div class="acilis-dugmeler">
+        <a class="dugme" href="https://modeacademy.tr/proje-ussu">Proje Üssü’ne git</a>
+        <a class="bag bag-acik" href="https://modeacademy.tr/proje-ussu/panel/fikirler">Yarışmaları gör</a>
+      </div>
+    </div>
+    <figure class="ussu-gorsel"><img src="img/yaris/hero-us.webp" alt="Uçan adalarda proje geliştiren gençler ve robot: Proje Üssü" loading="lazy"></figure>
+  </div>
+</section>
+
+<!-- Eğitmenler -->
+<section id="egitmen" class="egitmen" data-rehber="egitmen">
+  <div class="kap">
+    <div class="bolum-ust">
+      <div>
+        <p class="ust-etiket koyu">Eğitmenler için</p>
+        <h2 class="bolum-baslik">Çubuklu öğretmen<br>kendi atölyesini açsın.</h2>
+      </div>
+      <p class="bolum-giris">Okullarımızdaki bilişim öğretmenleri ve gönüllü mentörler platformda kendi sayfasını açar, öğrencilerini tek ekrandan takip eder.</p>
+    </div>
+    <div class="egitmen-izgara">
+      <a class="egitmen-kart" href="egitmen.html">
+        <span class="egitmen-ikon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
+        </span>
+        <h3>Kendi eğitmen sayfan</h3>
+        <ul>
+          <li>Fotoğraf, uzmanlık ve tanıtım yazısı</li>
+          <li>Açtığın atölyeler, gün ve saatleri, kontenjan</li>
+          <li>Kurs yolundan dersleri seçip sıraya koyma</li>
+          <li>Başvuruları onaylama, WhatsApp grubu bağlantısı</li>
+        </ul>
+        <span class="kart-git">Örnek eğitmen sayfası</span>
+      </a>
+      <a class="egitmen-kart" href="egitmen.html#takip">
+        <span class="egitmen-ikon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+        </span>
+        <h3>Öğrenci takip paneli</h3>
+        <ul>
+          <li>Canlı ders yoklaması ve devam oranı</li>
+          <li>Kurs ilerlemesi, puan ve ödev durumu</li>
+          <li>Uzun süre girmeyen öğrenci için uyarı</li>
+          <li>Veliye hazır WhatsApp / SMS mesajı</li>
+        </ul>
+        <span class="kart-git">Takip panelini gör</span>
+      </a>
+      <div class="egitmen-kart egitmen-koyu">
+        <h3>Nasıl eğitmen olunur?</h3>
+        <ol>
+          <li><b>Kayıt ol</b><span>modeacademy.tr’de hesap aç.</span></li>
+          <li><b>Belediye onayı</b><span>Belediye eğitmen yetkisini tanımlar.</span></li>
+          <li><b>Atölyeni aç</b><span>Dersini kur, öğrencilerin başvursun.</span></li>
+        </ol>
+        <a class="dugme" href="https://modeacademy.tr/atolyeler/">Eğitmen girişi</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Takvim -->
+<section id="takvim" class="takvim" data-rehber="takvim">
+  <div class="kap">
+    <h2 class="bolum-baslik">Bu dönem Çubuk’ta</h2>
+    <ol class="takvim-liste">
+      <li><time><b>1.</b> hafta</time><div><h3>Başvurular açılıyor</h3><p>10–18 yaş arası Çubuklu tüm gençler ücretsiz başvurur.</p></div><span class="tur">Duyuru</span></li>
+      <li><time><b>2.</b> hafta</time><div><h3>Asenkron dersler başlıyor: alanını seç, derslere başla</h3><p>Evden katılım, kendi alanında, kendi hızında.</p></div><span class="tur">Atölye</span></li>
+      <li><time><b>4.</b> hafta</time><div><h3>Takım kurma haftası</h3><p>Proje Üssü’nde takımını kur, projelerinizi geliştirmeye başla.</p></div><span class="tur">Proje</span></li>
+      <li><time><b>8.</b> hafta</time><div><h3>Yarışma başvuru kampı</h3><p>TEKNOFEST ve TÜBİTAK 2204-A başvuru dosyaları birlikte hazırlanır.</p></div><span class="tur">Yarışma</span></li>
+      <li><time><b>Son</b> hafta</time><div><h3>Çubuk Gençlik Teknoloji Şenliği</h3><p>Proje sergisi, sertifika ve ödül töreni.</p></div><span class="tur">Etkinlik</span></li>
+    </ol>
+    <p class="takvim-not">Tarihler belediyeyle birlikte kesinleştirilecektir.</p>
+  </div>
+</section>
+
+<!-- 6. Aileler -->
+<section id="aile" class="veli" data-rehber="aile">
+  <div class="kap veli-izgara">
+    <figure class="veli-gorsel"><img src="img/yayla-golet.webp" alt="Çubuk yaylasında göl ve çam ormanı" loading="lazy"></figure>
+    <div>
+      <h2 class="bolum-baslik">Ailelerin içi rahat</h2>
+      <dl class="veli-liste">
+        <div><dt>Devam bildirimi</dt><dd>Öğrenci derse girdiğinde ve çıktığında aileye haber gider.</dd></div>
+        <div><dt>Gelişim raporu</dt><dd>Tamamlanan dersler, projeler ve puanlar veli panelinde.</dd></div>
+        <div><dt>Denetimli ortam</dt><dd>Mentör eşliğinde; reklam yok, yabancıyla mesajlaşma yok.</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- 7. Kapanış -->
+<section class="kapanis" data-rehber="kapanis">
+  <img class="kapanis-zemin" src="img/karagol.webp" alt="" aria-hidden="true" loading="lazy">
+  <div class="kap">
+    <h2>Çubuk’un geleceğini<br>birlikte kodlayalım.</h2>
+    <a class="dugme" href="https://modeacademy.tr/atolyeler/#/panel/kurs-gruplari">Ücretsiz başvur</a>
+  </div>
+</section>
+
+</main>
+
+<!-- Sayfada dolaşan rehber başkan -->
+<aside class="rehber" id="rehber" aria-live="polite">
+  <p class="rehber-balon" id="rehberBalon"></p>
+  <button class="rehber-yuz" id="rehberYuz" type="button" aria-label="Başa dön">
+    <img src="img/baskan-temsili.webp" alt="">
+  </button>
+</aside>
+
+<footer class="alt">
+  <p>Çubuk Belediyesi × Mode Academy · Her Şehrimize Online Bilişim Atölyesi</p>
+  <p class="not">Bu sayfa Çubuk Belediyesine sunulmak üzere Mode Academy tarafından hazırlanmış öneri taslağıdır; belediyenin onayı olmadan yayınlanamaz. Başkan görseli temsilîdir ve yapay zekâ ile üretilmiştir; gerçek bir kişiyi göstermez. Öğrenci görselleri yapay zekâ ile üretilmiş temsilî görsellerdir.</p>
+  <p class="not">Çubuk fotoğrafları (Wikimedia Commons):
+    <a href="https://commons.wikimedia.org/wiki/File:Y%C4%B1ld%C4%B1r%C4%B1mel%C3%B6ren_K%C3%B6y%C3%BC_Drone_G%C3%B6r%C3%BCnt%C3%BCs%C3%BC.jpg">Yıldırımelören – Alikaanunal</a> (kaydırma sahnesinde yapay zekâ ile hareketlendirildi),
+    <a href="https://commons.wikimedia.org/wiki/File:Ankara_Cubuk_Karagol.jpg">Karagöl – Hidayetgoktas</a>,
+    <a href="https://commons.wikimedia.org/wiki/File:Uzaklarda_arama,_g%C3%BCzellikler_yan%C4%B1_ba%C5%9F%C4%B1nda.jpg">Yayla göleti – Cansu Özdemir</a>;
+    lisans <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.tr">CC BY-SA 4.0</a>.</p>
+</footer>
+
+<script src="ayar.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>window.KARE_SAYISI = 120;</script>
+<script src="sayfa.js"></script>
+</body>
+</html>

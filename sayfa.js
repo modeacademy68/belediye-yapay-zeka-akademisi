@@ -1,0 +1,204 @@
+(() => {
+  const azHareket = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const A = window.SAYFA || {};
+
+  /* Üst çubuk: açılıştan sonra zemin alır */
+  const ust = document.querySelector('.ust');
+  const ustGuncelle = () => ust.classList.toggle('dolu', scrollY > 40);
+  addEventListener('scroll', ustGuncelle, { passive: true });
+  ustGuncelle();
+
+  if (A.logo) document.getElementById('logoKucuk').innerHTML = '<img src="' + A.logo + '" alt="" style="width:36px;height:36px;object-fit:contain">';
+
+  /* Sayfa içi bağlantılar yumuşak kaydırılır (CSS smooth ScrollTrigger ölçümünü bozar) */
+  document.querySelectorAll('a[href^="#"]').forEach((a) => a.addEventListener('click', (e) => {
+    const h = document.querySelector(a.getAttribute('href'));
+    if (!h) return;
+    e.preventDefault();
+    h.scrollIntoView({ behavior: azHareket ? 'auto' : 'smooth' });
+  }));
+
+  /* Alanlara göre sıralı kurs yolları */
+  const KURS = 'https://modeacademy.tr/course/';
+  const yollar = A.yollar || [];
+  const sekme = document.getElementById('alanSekme');
+  const panel = document.getElementById('yolPanel');
+  sekme.innerHTML = yollar.map((y, i) => `<button type="button" role="tab" class="alan-dugme${i ? '' : ' secili'}" aria-selected="${!i}" data-i="${i}"><b>${y.ad}</b><span>${y.kurslar.length} kurs · ${y.yas} yaş</span></button>`).join('');
+  function yolGoster(i, ilk) {
+    const y = yollar[i];
+    panel.innerHTML = `
+      <div class="yol-bas">
+        <div><h3>${y.ad}</h3><p>${y.ozet}</p></div>
+        <dl><div><dt>Yaş</dt><dd>${y.yas}</dd></div><div><dt>Kurs</dt><dd>${y.kurslar.length}</dd></div><div><dt>Kariyer</dt><dd>${y.kariyer}</dd></div></dl>
+      </div>
+      <ol class="adimlar">${y.kurslar.map((k, n) => `
+        <li class="adim">
+          <a href="${KURS}${k.slug}" target="_blank" rel="noopener">
+            <span class="adim-no">${n + 1}</span>
+            <span class="adim-gorsel"><img src="img/yol/${k.g}.webp" alt="" loading="lazy"></span>
+            <span class="adim-seviye s-${k.seviye === 'Başlangıç' ? 1 : k.seviye === 'Orta' ? 2 : 3}">${k.seviye}</span>
+            <b>${k.ad}</b>
+          </a>
+        </li>`).join('')}
+      </ol>
+      <p class="yol-alt"><span>Sıra önemli: her kurs bir sonrakinin temelidir.</span> <a class="bag" href="https://modeacademy.tr/courses">Tüm kurslar</a></p>`;
+    if (!ilk && window.gsap && !azHareket) gsap.from(panel.querySelectorAll('.adim'), { opacity: 0, x: -24, duration: 0.4, stagger: 0.05, ease: 'power2.out' });
+  }
+  sekme.addEventListener('click', (e) => {
+    const d = e.target.closest('.alan-dugme'); if (!d) return;
+    sekme.querySelectorAll('.alan-dugme').forEach((x) => { x.classList.toggle('secili', x === d); x.setAttribute('aria-selected', x === d); });
+    yolGoster(+d.dataset.i);
+    rehberSoyle(yollar[+d.dataset.i].ad + ' yolunda ' + yollar[+d.dataset.i].kurslar.length + ' kurs var. 1’den başla!');
+  });
+  yolGoster(0, true);
+
+  /* Örnek dersler ve yarışlar */
+  document.getElementById('ornekIzgara').innerHTML = (A.ornekDersler || []).map((o) => `
+    <a class="ornek-kart" href="${o.url}" target="_blank" rel="noopener">
+      <span class="ornek-ekran"><img src="img/ornek/${o.img}.webp" alt="${o.ad} dersinden bir ekran" loading="lazy"><i class="ornek-oynat" aria-hidden="true"></i></span>
+      <span class="ornek-etiket">${o.etiket}</span>
+      <b>${o.ad}</b><span class="ornek-ders">${o.ders}</span>
+    </a>`).join('');
+  document.getElementById('yarisIzgara').innerHTML = (A.yarislar || []).map((y) => `
+    <article class="yaris-kart">
+      <img src="img/yaris/${y.img}.webp" alt="" loading="lazy">
+      <div><h3>${y.ad}</h3><p>${y.ozet}</p><span class="yaris-hazirlik">Hazırlık: ${y.hazirlik}</span></div>
+    </article>`).join('');
+
+  /* Açılışta başkanın konuşma balonu: yazı daktilo gibi akar, sırayla döner */
+  const balon = document.getElementById('balon');
+  const balonYazi = document.getElementById('balonYazi');
+  const satirlar = A.konusma || [];
+  let satirNo = 0, yaziZaman;
+  function satirYaz() {
+    const metin = satirlar[satirNo % satirlar.length];
+    satirNo++;
+    if (azHareket) { balonYazi.textContent = metin; return; }
+    let i = 0;
+    clearInterval(yaziZaman);
+    yaziZaman = setInterval(() => {
+      i++;
+      balonYazi.innerHTML = metin.slice(0, i) + '<span class="imlec"></span>';
+      if (i >= metin.length) { clearInterval(yaziZaman); setTimeout(satirYaz, 2600); }
+    }, 32);
+  }
+
+  /* Köşedeki rehber başkan */
+  const rehber = document.getElementById('rehber');
+  const rehberBalon = document.getElementById('rehberBalon');
+  let sonBolum = '';
+  function rehberSoyle(metin) {
+    if (!metin) metin = (A.rehber || {})[sonBolum];
+    if (!metin || rehberBalon.textContent === metin) return;
+    rehberBalon.textContent = metin;
+    if (window.gsap && !azHareket) gsap.fromTo(rehberBalon, { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.4, ease: 'back.out(2)' });
+  }
+  document.getElementById('rehberYuz').addEventListener('click', () => {
+    document.getElementById('acilis').scrollIntoView({ behavior: azHareket ? 'auto' : 'smooth' });
+  });
+
+  if (azHareket || !window.gsap) {
+    balon.style.opacity = 1; satirYaz();
+    rehber.classList.add('acik');
+    return;
+  }
+  gsap.registerPlugin(ScrollTrigger);
+
+  /* Başkan sahneye girer, sonra hafifçe nefes alır gibi salınır */
+  const baskanImg = document.getElementById('baskanImg');
+  gsap.timeline({ delay: 0.3 })
+    .from('#baskan', { y: 120, opacity: 0, duration: 1.1, ease: 'power3.out' })
+    .from('.acilis-metin > *', { y: 30, opacity: 0, duration: 0.7, stagger: 0.08, ease: 'power2.out' }, 0.1)
+    .to(balon, { opacity: 1, duration: 0.4, onStart: satirYaz }, 0.9);
+  gsap.to(baskanImg, { rotation: 0.8, y: -6, duration: 2.6, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+  gsap.to(balon, { y: -8, duration: 3, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+
+  // Fare ile hafif derinlik (masaüstü)
+  if (matchMedia('(pointer:fine)').matches) {
+    const bx = gsap.quickTo('#baskan', 'x', { duration: 0.8, ease: 'power3' });
+    const zx = gsap.quickTo('.acilis-zemin', 'x', { duration: 1.2, ease: 'power3' });
+    document.getElementById('acilis').addEventListener('pointermove', (e) => {
+      const n = e.clientX / innerWidth - 0.5;
+      bx(n * -26); zx(n * 18);
+    });
+  }
+
+  // Kaydırınca başkan açılıştan çekilir, köşedeki rehbere dönüşür
+  gsap.to('#baskan', {
+    y: -80, scale: 0.85, opacity: 0, ease: 'none',
+    scrollTrigger: { trigger: '#acilis', start: 'top top', end: 'bottom 35%', scrub: true },
+  });
+  gsap.to('.acilis-zemin', { yPercent: 12, ease: 'none', scrollTrigger: { trigger: '#acilis', start: 'top top', end: 'bottom top', scrub: true } });
+  ScrollTrigger.create({
+    trigger: '#acilis', start: 'bottom 45%',
+    onEnter: () => { rehber.classList.add('acik'); gsap.to(rehber, { opacity: 1, y: 0, duration: 0.5, ease: 'back.out(1.8)' }); },
+    onLeaveBack: () => { rehber.classList.remove('acik'); gsap.to(rehber, { opacity: 0, y: 30, duration: 0.3 }); },
+  });
+  document.querySelectorAll('[data-rehber]').forEach((b) => {
+    ScrollTrigger.create({
+      trigger: b, start: 'top 55%', end: 'bottom 55%',
+      onToggle: (st) => { if (st.isActive) { sonBolum = b.dataset.rehber; rehberSoyle(); } },
+    });
+  });
+  // Rehber, sayfa ilerledikçe hafifçe zıplar
+  gsap.to('.rehber-yuz', { y: -5, duration: 1.4, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+
+  /* Kaydırmayla oynayan kare dizisi */
+  const tuval = document.getElementById('kareTuval');
+  const ctx = tuval.getContext('2d');
+  const KARE_SAYISI = window.KARE_SAYISI || 1;
+  const kareler = [];
+  let sonCizilen = -1;
+  const durum = { kare: 0 };
+  for (let i = 1; i <= KARE_SAYISI; i++) {
+    const img = new Image();
+    img.decoding = 'async';
+    img.src = `kare/k${String(i).padStart(3, '0')}.webp`;
+    if (i === 1) img.onload = () => ciz(0, true);
+    kareler.push(img);
+  }
+  function boyutla() {
+    const o = Math.min(devicePixelRatio || 1, 2);
+    tuval.width = tuval.clientWidth * o;
+    tuval.height = tuval.clientHeight * o;
+    ciz(sonCizilen < 0 ? 0 : sonCizilen, true);
+  }
+  function ciz(n, zorla) {
+    n = Math.round(n);
+    let img = kareler[n];
+    for (let d = 1; img && !img.complete && d < kareler.length; d++) img = kareler[n - d] || kareler[n + d];
+    if (!img || !img.complete || (!zorla && n === sonCizilen)) return;
+    sonCizilen = n;
+    const W = tuval.width, H = tuval.height;
+    const r = Math.max(W / img.naturalWidth, H / img.naturalHeight);
+    const w = img.naturalWidth * r, h = img.naturalHeight * r;
+    ctx.drawImage(img, (W - w) / 2, (H - h) / 2, w, h);
+  }
+  addEventListener('resize', boyutla);
+  addEventListener('load', () => ScrollTrigger.refresh());
+  boyutla();
+
+  const zaman = gsap.timeline({
+    defaults: { ease: 'none' },
+    scrollTrigger: {
+      trigger: '#yolculuk', start: 'top top', end: 'bottom bottom', scrub: 0.6,
+      onUpdate: (st) => { document.getElementById('ilerlemeCubuk').style.width = (st.progress * 100) + '%'; },
+    },
+  });
+  zaman.to(durum, { kare: KARE_SAYISI - 1, duration: 1, onUpdate: () => ciz(durum.kare) }, 0);
+  const pencere = [[0.04, 0.30], [0.36, 0.62], [0.70, 0.98]];
+  gsap.utils.toArray('.ym').forEach((m, i, hepsi) => {
+    const [a, b] = pencere[i];
+    const son = i === hepsi.length - 1;
+    zaman.fromTo(m, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.08 }, a)
+      .to(m, { opacity: son ? 1 : 0, y: son ? 0 : -40, duration: 0.08 }, b - 0.08);
+  });
+
+  /* Bölüm girişleri */
+  gsap.from('.adim', { y: 40, opacity: 0, duration: 0.6, stagger: 0.06, ease: 'power2.out', scrollTrigger: { trigger: '#yolPanel', start: 'top 80%' } });
+  gsap.from('.ornek-kart', { y: 50, opacity: 0, duration: 0.7, stagger: 0.08, ease: 'power2.out', scrollTrigger: { trigger: '#ornekIzgara', start: 'top 80%' } });
+  gsap.from('.yaris-kart', { y: 50, opacity: 0, duration: 0.7, stagger: 0.08, ease: 'power2.out', scrollTrigger: { trigger: '#yarisIzgara', start: 'top 80%' } });
+  gsap.from('.yol-liste li', { y: 60, opacity: 0, duration: 0.7, stagger: 0.12, ease: 'power2.out', scrollTrigger: { trigger: '.yol-liste', start: 'top 80%' } });
+  gsap.from('.takvim-liste li', { x: -40, opacity: 0, duration: 0.6, stagger: 0.08, ease: 'power2.out', scrollTrigger: { trigger: '.takvim-liste', start: 'top 80%' } });
+  gsap.fromTo('.kapanis-zemin', { scale: 1.15 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '.kapanis', start: 'top bottom', end: 'bottom bottom', scrub: true } });
+})();

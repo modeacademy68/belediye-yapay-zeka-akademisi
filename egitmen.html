@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Örnek eğitmen sayfası · Çubuk Gençlik Bilişim Atölyesi</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="stil.css">
+<link rel="stylesheet" href="egitmen.css">
+</head>
+<body class="eg-sayfa">
+
+<div class="taslak-serit">Örnek eğitmen sayfası · Kişi ve öğrenci bilgileri örnek veridir, gerçek kişileri göstermez.</div>
+
+<header class="ust dolu eg-ust">
+  <a class="amblem" href="index.html" aria-label="Ana sayfaya dön">
+    <span class="amblem-isaret" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M24 12l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    <span class="amblem-yazi"><b>Çubuk</b><span class="uzun"> Gençlik Bilişim Atölyesi</span></span>
+  </a>
+  <nav class="menu" aria-label="Sayfa bölümleri">
+    <a href="#profil">Eğitmen sayfası</a>
+    <a href="#takip">Öğrenci takibi</a>
+  </nav>
+  <a class="dugme dugme-kucuk" href="https://modeacademy.tr/atolyeler/">Eğitmen girişi</a>
+</header>
+
+<main>
+<!-- Eğitmen sayfası -->
+<section id="profil" class="eg-profil">
+  <div class="kap eg-profil-izgara">
+    <div class="eg-kimlik">
+      <div class="eg-avatar" aria-hidden="true">SA</div>
+      <div>
+        <p class="ust-etiket">Eğitmen</p>
+        <h1>Selin Aydın</h1>
+        <p class="eg-unvan">Bilişim Teknolojileri Öğretmeni · Çubuk</p>
+        <ul class="eg-cipler"><li>Robotik</li><li>Arduino</li><li>Yapay Zekâ</li><li>TEKNOFEST mentörlüğü</li></ul>
+      </div>
+    </div>
+    <div class="eg-hakkinda">
+      <h2>Hakkımda</h2>
+      <p>12 yıldır ortaokul ve lisede bilişim dersleri veriyorum. Öğrencilerimle iki kez TEKNOFEST finaline kaldık. Atölyemde önce sanal devre laboratuvarında deniyor, sonra gerçek kartla üretiyoruz.</p>
+      <dl class="eg-sayi">
+        <div><dt>Öğrenci</dt><dd>32</dd></div>
+        <div><dt>Atölye</dt><dd>2</dd></div>
+        <div><dt>Mezun</dt><dd>58</dd></div>
+      </dl>
+    </div>
+  </div>
+
+  <div class="kap">
+    <h2 class="eg-baslik">Atölyelerim</h2>
+    <div class="eg-atolyeler" id="atolyeler"></div>
+  </div>
+</section>
+
+<!-- Öğrenci takip paneli -->
+<section id="takip" class="eg-takip">
+  <div class="kap">
+    <div class="eg-takip-ust">
+      <div>
+        <p class="ust-etiket koyu">Yalnız eğitmen görür</p>
+        <h2 class="bolum-baslik">Öğrenci takip paneli</h2>
+      </div>
+      <p class="bolum-giris">Yoklama, kurs ilerlemesi ve ödevler kendiliğinden işlenir. Dikkat isteyen öğrenci ayrıca işaretlenir; veliye mesaj tek tıkla hazırlanır.</p>
+    </div>
+
+    <div class="eg-ozet" id="ozet"></div>
+
+    <div class="eg-ikili">
+      <div class="eg-kutu">
+        <h3>Haftalık devam oranı</h3>
+        <div class="eg-grafik" id="grafik" role="img" aria-label="Son 8 haftanın devam oranı"></div>
+      </div>
+      <div class="eg-kutu">
+        <h3>Bugün yapılacaklar</h3>
+        <ul class="eg-yapilacak" id="yapilacak"></ul>
+      </div>
+    </div>
+
+    <div class="eg-kutu eg-tablo-kutu">
+      <div class="eg-suzgec">
+        <label class="eg-ara"><span class="gizli-metin">Öğrenci ara</span><input type="search" id="ara" placeholder="Öğrenci ara…"></label>
+        <select id="atolyeSec" aria-label="Atölye seç"></select>
+        <label class="eg-anahtar"><input type="checkbox" id="dikkat"> Yalnız dikkat isteyenler</label>
+      </div>
+      <div class="eg-tablo-kaydir">
+        <table class="eg-tablo">
+          <thead><tr><th>Öğrenci</th><th>Atölye</th><th>Devam</th><th>Kurs ilerlemesi</th><th>Ödev</th><th>Son giriş</th><th>Durum</th><th><span class="gizli-metin">Veli</span></th></tr></thead>
+          <tbody id="satirlar"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<div class="eg-cekmece" id="cekmece" hidden>
+  <div class="eg-cekmece-ic" role="dialog" aria-modal="true" aria-labelledby="cekBaslik">
+    <button class="eg-kapat" id="kapat" type="button" aria-label="Kapat">×</button>
+    <div id="cekIcerik"></div>
+  </div>
+</div>
+
+<footer class="alt">
+  <p>Çubuk Belediyesi × Mode Academy · Örnek eğitmen sayfası</p>
+  <p class="not">Bu sayfa öneri taslağıdır. Eğitmen ve öğrenci adları, sayılar ve grafikler örnek veridir. Gerçek panel modeacademy.tr/atolyeler adresinde, yalnız yetkili eğitmenlere açıktır.</p>
+</footer>
+
+<script src="ayar.js"></script>
+<script src="egitmen.js"></script>
+</body>
+</html>
