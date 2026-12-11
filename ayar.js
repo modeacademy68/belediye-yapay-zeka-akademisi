@@ -2,7 +2,7 @@
 window.SAYFA = {
   belediye: 'Çubuk Belediyesi',
   // Belediye logosu (ör. 'img/cubuk-logo.png'). Boşsa yer tutucu.
-  logo: '',
+  logo: 'img/cubuk-logo.webp',
 
   // Açılışta temsilî başkanın konuşma balonları (sırayla döner)
   konusma: [

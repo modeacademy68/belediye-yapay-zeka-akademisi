@@ -8,7 +8,6 @@
   addEventListener('scroll', ustGuncelle, { passive: true });
   ustGuncelle();
 
-  if (A.logo) document.getElementById('logoKucuk').innerHTML = '<img src="' + A.logo + '" alt="" style="width:36px;height:36px;object-fit:contain">';
 
   /* Sayfa içi bağlantılar yumuşak kaydırılır (CSS smooth ScrollTrigger ölçümünü bozar) */
   document.querySelectorAll('a[href^="#"]').forEach((a) => a.addEventListener('click', (e) => {
