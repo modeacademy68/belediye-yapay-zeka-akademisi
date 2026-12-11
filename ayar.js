@@ -37,7 +37,4 @@ window.SAYFA = {
 
   // Örnek ders sayfaları (giriş yapınca açılır)
   ornekDersler: [ { "ad": "Arduino ile Robotik Kodlama", "ders": "1.1 İlk kod: yanıp sönen LED", "img": "arduino", "url": "egitimler.html#kurs=ar103", "etiket": "Robotik" }, { "ad": "Claude ile 3D Oyun Yapımı 1", "ders": "1.1 Kurs ve oyun tanıtımı", "img": "claude-oyun", "url": "egitimler.html#kurs=c105", "etiket": "Oyun" }, { "ad": "Blender 4.3 Giriş", "ders": "Arayüz ve temel araçlar", "img": "blender", "url": "egitimler.html#kurs=b9", "etiket": "3B Animasyon" }, { "ad": "Tinkercad Devrelere Giriş", "ders": "1.1 Tinkercad Devreler Giriş", "img": "tinkercad", "url": "egitimler.html#kurs=tc46", "etiket": "Elektronik" } ],
-
-  // Robot ve araç yarışları
-  yarislar: [ { "ad": "TEKNOFEST RoboLig", "img": "alan-robolig", "ozet": "Takımlar görev sahasında otonom ve uzaktan kumandalı robotlarla yarışır.", "hazirlik": "Robotik ve Elektronik yolu" }, { "ad": "İnsansız Su Altı Sistemleri", "img": "alan-sualti-dronu", "ozet": "Su altında görev yapan araç tasarla, kodla ve havuzda test et.", "hazirlik": "Robotik + 3B Tasarım yolu" }, { "ad": "Lise İHA Yarışması", "img": "alan-drone", "ozet": "İnsansız hava aracını tasarla, otonom görevleri uçuşta göster.", "hazirlik": "Robotik + Yapay Zekâ yolu" }, { "ad": "Efficiency Challenge Elektrikli Araç", "img": "alan-elektrikli-arac", "ozet": "Enerji verimli elektrikli aracını tasarla, üret ve pistte yarıştır.", "hazirlik": "3B Tasarım ve Üretim yolu" } ],
 };

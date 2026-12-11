@@ -26,7 +26,8 @@
   const dersYazi = (k) => (k.plan ? 'Hazırlanıyor' : k.ders ? k.ders + ' ders' : 'Kurs');
 
   /* Sayılar */
-  const gercek = Object.values(K).filter((k) => !k.plan);
+  const grupKurs = new Set(); (E.kursGruplari || []).forEach((g) => g.k.forEach((id) => grupKurs.add(id)));
+  const gercek = [...grupKurs].map((id) => K[id]).filter((k) => k && !k.plan);
   $('#ehSayilar').innerHTML = [
     [(E.kursGruplari || []).length, 'kurs grubu'],
     [gercek.length, 'hazır kurs'],
@@ -160,7 +161,6 @@
       <div class="kc-resim">${gorsel(id)}</div>
       <p class="kc-durum ${k.plan ? 'plan' : ''}">${k.plan ? 'Hazırlanıyor · programa eklenecek' : dersYazi(k)}</p>
       <h2 id="kcAd">${k.ad}</h2>
-      <div class="kc-rozet"><span>Rozet basamakları</span>${R.map((z, i) => `<i class="${i >= k.r[0] && i <= k.r[1] ? 'acik' : ''}" style="--r:${z.renk}">${z.ad}</i>`).join('')}</div>
       <div class="kc-iliski">
         <div><h3><span class="ok-sol" aria-hidden="true"></span>Önce bunlar</h3>${on.length ? on.map(kursCip).join('') : '<p>Önkoşulu yok; doğrudan başlayabilirsin.</p>'}</div>
         <div><h3><span class="ok-sag" aria-hidden="true"></span>Bitirince açılanlar</h3>${ac.length ? ac.map(kursCip).join('') : '<p>Bu dalın son basamağı.</p>'}</div>

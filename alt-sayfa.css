@@ -33,3 +33,5 @@ body.kilit{overflow:hidden}
   .as-adimlar{grid-template-columns:1fr}
   .as-bolum{padding:70px 0}
 }
+
+.as-bolum.koyu .bolum-baslik{color:#fff}

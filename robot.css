@@ -58,3 +58,67 @@
   .rb-skor,.rb-telemetri dl{grid-template-columns:1fr 1fr}
   .rb-hiz{margin-left:0}
 }
+
+/* Örnek projeler ve yarışma */
+.rb-alt-baslik{font:800 1.15rem var(--bas);margin:34px 0 14px;color:var(--gece)}
+.rb-hazirlik{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:22px;align-items:start}
+.rb-hazirlik .rb-alt-baslik{margin-top:30px}
+.rb-projeler{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.rb-projeler button{display:flex;flex-direction:column;gap:6px;text-align:left;background:#fff;border:2px solid #d4ddea;border-radius:16px;padding:16px;cursor:pointer;font:inherit;color:var(--gece)}
+.rb-projeler button:hover{border-color:#9fb4d6}
+.rb-projeler button[aria-pressed="true"]{border-color:var(--turuncu);box-shadow:0 6px 18px rgba(10,23,51,.12)}
+.rb-pr-ust{display:flex;justify-content:space-between;align-items:center}
+.rb-pr-ust i{width:26px;height:14px;border-radius:4px}
+.rb-pr-ust em{font:700 .75rem var(--gov);font-style:normal;text-transform:uppercase;letter-spacing:.06em;color:var(--soluk)}
+.rb-projeler b{font:800 1.05rem var(--bas)}
+.rb-projeler span{font-size:.9rem;color:#3d4b66}
+.rb-projeler small{font:12px ui-monospace,Consolas,monospace;color:var(--soluk);margin-top:auto;padding-top:6px}
+.rb-yarisma{background:var(--gece);color:#fff;border-radius:20px;padding:22px;margin-top:30px}
+.rb-yarisma-ust{font:700 .75rem var(--gov);text-transform:uppercase;letter-spacing:.08em;color:#ffd166}
+.rb-yarisma h3{font:800 1.4rem var(--bas);margin:4px 0}
+.rb-yarisma-bilgi{color:var(--bulut);font-size:.9rem}
+.rb-sira{list-style:none;margin:14px 0;display:grid;gap:6px}
+.rb-sira li{display:grid;grid-template-columns:22px 14px 1fr auto;gap:8px;align-items:center;background:rgba(255,255,255,.06);border-radius:10px;padding:7px 10px;font-size:.92rem}
+.rb-sira li.ben{background:rgba(242,140,40,.22);outline:1px solid var(--turuncu)}
+.rb-sira i{width:14px;height:14px;border-radius:4px}
+.rb-sira b{font-weight:700}
+.rb-sira em{font-style:normal;color:var(--bulut);font-variant-numeric:tabular-nums}
+.rb-sira-no{font-weight:800;color:#ffd166}
+.rb-yarisma .dugme{width:100%;justify-content:center;text-align:center;border:0;cursor:pointer}
+.rb-yarisma-not{font-size:.8rem;color:var(--bulut);margin-top:10px}
+.rb-studyo{margin-top:0}
+
+/* Garaj, parçalar, saha, TEKNOFEST */
+.rb-garaj,.rb-alanlar{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px}
+.rb-alanlar{grid-template-columns:repeat(4,1fr)}
+.rb-garaj article,.rb-alanlar article{background:#fff;border:1px solid #d4ddea;border-radius:18px;padding:22px}
+.rb-garaj article.tf{background:var(--gece);color:#fff;border-color:var(--gece)}
+.rb-garaj span,.rb-alanlar span{display:inline-block;font:700 .75rem var(--gov);text-transform:uppercase;letter-spacing:.06em;color:#b45309;margin-bottom:8px}
+.rb-garaj .tf span{color:#ffd166}
+.rb-garaj h3,.rb-alanlar h3{font:800 1.15rem var(--bas);margin-bottom:6px}
+.rb-garaj p,.rb-alanlar p{font-size:.95rem;color:#3d4b66}
+.rb-garaj .tf p{color:var(--bulut)}
+.rb-garaj ul,.rb-etiketler,.rb-parca{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.rb-garaj li{font-size:.8rem;border:1px solid #d4ddea;border-radius:999px;padding:3px 10px}
+.rb-garaj .tf li{border-color:rgba(201,214,238,.3)}
+.rb-ikili{display:grid;grid-template-columns:1.2fr 1fr;gap:50px;align-items:start}
+.rb-acik-yazi{color:var(--bulut);margin-top:12px;max-width:60ch}
+.rb-sekme{display:flex;flex-wrap:wrap;gap:6px;margin-top:22px}
+.rb-sekme button{font:700 .88rem var(--gov);background:transparent;color:#fff;border:1px solid rgba(201,214,238,.35);border-radius:999px;padding:7px 14px;cursor:pointer}
+.rb-sekme button[aria-pressed="true"]{background:var(--turuncu);color:var(--gece);border-color:var(--turuncu)}
+.rb-parca{min-height:92px;align-content:flex-start}
+.rb-parca li,.rb-etiketler li{background:rgba(255,255,255,.08);border-radius:8px;padding:6px 12px;font-size:.9rem}
+.rb-saha{background:rgba(255,255,255,.06);border:1px solid rgba(201,214,238,.18);border-radius:22px;padding:26px}
+.rb-saha h3{font:800 1.4rem var(--bas);margin-top:6px}
+.rb-saha h4{font:700 1rem var(--bas);margin:20px 0 8px}
+.rb-kurallar{padding-left:18px;color:var(--bulut);font-size:.95rem;display:grid;gap:4px}
+.rb-dis{margin-top:28px}
+
+@media (max-width:980px){
+  .rb-hazirlik,.rb-ikili{grid-template-columns:1fr}
+  .rb-garaj,.rb-alanlar{grid-template-columns:1fr 1fr}
+  .rb-yarisma{margin-top:0}
+}
+@media (max-width:600px){
+  .rb-projeler,.rb-garaj,.rb-alanlar{grid-template-columns:1fr}
+}
