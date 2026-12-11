@@ -28,8 +28,7 @@
   /* Sayılar */
   const gercek = Object.values(K).filter((k) => !k.plan);
   $('#ehSayilar').innerHTML = [
-    [E.gruplar.length, 'eğitim grubu'],
-    [rotalar.length, 'meslek rotası'],
+    [(E.kursGruplari || []).length, 'kurs grubu'],
     [gercek.length, 'hazır kurs'],
     [gercek.reduce((t, k) => t + (k.ders || 0), 0).toLocaleString('tr-TR'), 'ders'],
   ].map(([s, a]) => `<div><dd>${s}</dd><dt>${a}</dt></div>`).join('');
@@ -232,7 +231,7 @@
     if (q.length < 2) { araSonuc.hidden = true; return; }
     const k = Object.entries(K).filter(([, x]) => kucuk(x.ad).includes(q)).slice(0, 6).map(([id, x]) => `<li><button type="button" data-kurs="${id}"><em>Kurs</em>${x.ad}</button></li>`);
     const r = rotalar.filter((x) => kucuk(x.r.ad).includes(q)).slice(0, 5).map((x) => `<li><button type="button" data-rota="${x.gi}-${x.di}-${x.ri}"><em>Rota</em>${x.r.ad} <small>${x.g.kisa}</small></button></li>`);
-    araSonuc.innerHTML = [...r, ...k].join('') || '<li class="bos">Sonuç yok</li>';
+    araSonuc.innerHTML = k.join('') || '<li class="bos">Sonuç yok</li>';
     araSonuc.hidden = false;
   });
   araSonuc.addEventListener('click', (e) => {

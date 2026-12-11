@@ -15,9 +15,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="stil.css?v=20261213c">
-<link rel="stylesheet" href="alt-sayfa.css?v=20261213b">
-<link rel="stylesheet" href="egitimler.css?v=20261213b">
+<link rel="stylesheet" href="stil.css?v=20261213d">
+<link rel="stylesheet" href="alt-sayfa.css?v=20261213d">
+<link rel="stylesheet" href="egitimler.css?v=20261213d">
 </head>
 <body class="alt-sayfa">
 
@@ -41,12 +41,12 @@
 <section class="eh-acilis">
   <div class="kap">
     <p class="ust-etiket">Eğitim haritası</p>
-    <h1>Bir grup seç, dallarını aç,<br>yolunu sırayla yürü.</h1>
-    <p class="eh-giris">Her eğitim grubu dallara, her dal meslek rotalarına ayrılır. Bir rotayı açınca hangi kursu hangi sırayla alacağını, bir kursa tıklayınca da hangi kursların önünü açtığını görürsün.</p>
+    <h1>Bir grup seç,<br>kursları sırayla al.</h1>
+    <p class="eh-giris">Kurslar 16 grupta toplanır. Bir grubu açınca kursları hangi sırayla alacağını, bir kursa tıklayınca önkoşullarını ve hangi kursların önünü açtığını görürsün.</p>
     <dl class="eh-sayilar" id="ehSayilar"></dl>
     <label class="eh-ara">
       <span class="gizli-metin">Kurs ara</span>
-      <input id="kursAra" type="search" placeholder="Kurs ya da meslek ara: Python, Blender, NLP…" autocomplete="off">
+      <input id="kursAra" type="search" placeholder="Kurs ara: Python, Blender, Arduino…" autocomplete="off">
       <ul id="araSonuc" class="eh-ara-sonuc" hidden></ul>
     </label>
   </div>
@@ -68,7 +68,7 @@
 </section>
 
 <!-- Eğitim grupları -->
-<section id="harita" class="eh-harita">
+<section id="harita" class="eh-harita" hidden>
   <div class="kap">
     <div class="eh-grup-sec" id="grupSec" role="tablist" aria-label="Eğitim grupları"></div>
     <div id="grupPanel" class="eh-grup-panel" role="tabpanel"></div>
@@ -76,7 +76,7 @@
 </section>
 
 <!-- Gelişimsel kur sistemi -->
-<section id="kur" class="eh-kur">
+<section id="kur" class="eh-kur" hidden>
   <div class="kap">
     <p class="ust-etiket koyu">Gelişimsel kur sistemi</p>
     <h2 class="bolum-baslik">Üç kurda meslek rotaları</h2>
@@ -86,7 +86,7 @@
 </section>
 
 <!-- Rozetler -->
-<section id="rozet" class="eh-rozet">
+<section id="rozet" class="eh-rozet" hidden>
   <div class="kap">
     <p class="ust-etiket">Rozet sistemi</p>
     <h2 class="bolum-baslik">Seyyahtan Bilgeye<br>altı basamak</h2>
@@ -96,7 +96,7 @@
 </section>
 
 <!-- Örnek ders ekranı -->
-<section id="ders" class="eh-ders">
+<section id="ders" class="eh-ders" hidden>
   <div class="kap">
     <div class="bolum-ust">
       <div>
@@ -163,8 +163,8 @@ print()</textarea>
   <p class="not">Öneri taslağıdır. “Hazırlanıyor” etiketli kurslar programa eklenecek modüllerdir; ders sayıları mevcut kurslara aittir.</p>
 </footer>
 
-<script src="egitim-veri.js?v=20261213b"></script>
-<script src="egitimler.js?v=20261213b"></script>
-<script src="menu.js?v=20261213b"></script>
+<script src="egitim-veri.js?v=20261213d"></script>
+<script src="egitimler.js?v=20261213d"></script>
+<script src="menu.js?v=20261213d"></script>
 </body>
 </html>
