@@ -6,7 +6,9 @@ window.SAYFA = {
 
   // Açılış: temsilî başkan Çubuk'ta yürürken konuşur (sırayla)
   konusma: [
-    'Değerli Çubuklu gençler, merhaba!',
+    'Merhaba Çubuklu gençler!',
+    'Çubuk Gençlik Bilişim Atölyesi’ne hoş geldiniz.',
+    'Fikrin Çubuk’tan, sahnen Türkiye!',
     'Cumhurbaşkanımızın Ulusal Yapay Zekâ Okuryazarlığı hedefi çok açık:',
     '81 ilde açılacak atölyelerle iki yılda 5 milyon vatandaşa yapay zekâ eğitimi.',
     '10 bin ileri düzey yapay zekâ uzmanı, 100 bin uygulama profesyoneli.',

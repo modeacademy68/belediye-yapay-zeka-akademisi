@@ -77,35 +77,24 @@
   const satirlar = A.konusma || [];
   let satirNo = 0, yaziZaman, sonrakiZaman;
 
-  /* Sesli anlatım: tarayıcının Türkçe sesi (temsilî başkan; gerçek kişinin sesi değil) */
+  /* Ses: yalnız videonun kendi sesi (tarayıcı seslendirmesi yok) */
   const dinle = document.getElementById('dinle');
-  const sesVar = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
-  let sesli = false, acilisBitti = false, trSes = null;
-  function sesSec() {
-    const tr = speechSynthesis.getVoices().filter((v) => /^tr/i.test(v.lang));
-    trSes = tr.find((v) => /tolga|ahmet|erkek|male/i.test(v.name)) || tr.find((v) => /google/i.test(v.name)) || tr[0] || null;
-  }
-  if (sesVar) { sesSec(); speechSynthesis.addEventListener('voiceschanged', sesSec); }
-  function konus(metin, bitince) {
-    if (!sesli || !sesVar) { bitince && bitince(false); return; }
-    speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(metin.replace(/[’']/g, ''));
-    u.lang = 'tr-TR'; if (trSes) u.voice = trSes; u.rate = 1; u.pitch = 0.95;
-    let bitti = false; const son = () => { if (!bitti) { bitti = true; bitince && bitince(true); } };
-    u.onend = son; u.onerror = son;
-    speechSynthesis.speak(u);
-  }
+  const bv = document.getElementById('baskanVideo');
+  let sesli = false, acilisBitti = true;
+  function konus(metin, bitince) { bitince && bitince(false); }
   function sesDurum(acik) {
     sesli = acik;
     dinle.setAttribute('aria-pressed', acik);
     dinle.querySelector('.dinle-yazi').textContent = acik ? 'Sesi kapat' : 'Başkanı dinle';
-    if (!acik && sesVar) speechSynthesis.cancel();
+    if (bv) bv.muted = !acik;
   }
-  if (!sesVar) dinle.hidden = true;
+  if (!bv) dinle.hidden = true;
   dinle.addEventListener('click', () => {
     if (sesli) { sesDurum(false); return; }
     sesDurum(true);
-    acilisBitti = false; satirNo = 0;
+    bv.currentTime = 0;
+    bv.play().catch(() => {});
+    satirNo = 0;
     clearInterval(yaziZaman); clearTimeout(sonrakiZaman);
     balon.style.opacity = 1;
     satirYaz();
