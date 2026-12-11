@@ -240,51 +240,36 @@
     v.load();
   })();
 
-  /* Kaydırmayla Çubuk'ta yürüyüş: ilçe fotoğrafları yavaşça yakınlaşıp birbirine geçer */
+  /* Kaydırmayla oynayan kare dizisi: Çubuk üzerinden pencereye uçuş */
   const tuval = document.getElementById('kareTuval');
   const ctx = tuval.getContext('2d');
-  const SAHNE = [
-    { src: 'img/cubuk-ilce.webp', x0: 0.5, y0: 0.55, x1: 0.42, y1: 0.5, z0: 1.05, z1: 1.35 },
-    { src: 'img/cubuk-tarihi-evler.webp', x0: 0.45, y0: 0.5, x1: 0.55, y1: 0.5, z0: 1.0, z1: 1.1 },
-    { src: 'img/cubuk-park.webp', x0: 0.5, y0: 0.45, x1: 0.5, y1: 0.38, z0: 1.3, z1: 1.05 },
-  ];
-  SAHNE.forEach((k, i) => { k.img = new Image(); k.img.decoding = 'async'; k.img.src = k.src; k.img.onload = () => ciz(sonP, true); });
-  let sonP = 0;
-  const durum = { p: 0 };
+  const KARE_SAYISI = window.KARE_SAYISI || 1;
+  const kareler = [];
+  let sonCizilen = -1;
+  const durum = { kare: 0 };
+  for (let i = 1; i <= KARE_SAYISI; i++) {
+    const img = new Image();
+    img.decoding = 'async';
+    img.src = `kare/k${String(i).padStart(3, '0')}.webp`;
+    if (i === 1) img.onload = () => ciz(0, true);
+    kareler.push(img);
+  }
   function boyutla() {
     const o = Math.min(devicePixelRatio || 1, 2);
     tuval.width = tuval.clientWidth * o;
     tuval.height = tuval.clientHeight * o;
-    ciz(sonP, true);
+    ciz(sonCizilen < 0 ? 0 : sonCizilen, true);
   }
-  function kareCiz(k, t, alfa) {
-    const img = k.img;
-    if (!img.complete || !img.naturalWidth || alfa <= 0) return;
+  function ciz(n, zorla) {
+    n = Math.round(n);
+    let img = kareler[n];
+    for (let d = 1; img && !img.complete && d < kareler.length; d++) img = kareler[n - d] || kareler[n + d];
+    if (!img || !img.complete || (!zorla && n === sonCizilen)) return;
+    sonCizilen = n;
     const W = tuval.width, H = tuval.height;
-    const z = k.z0 + (k.z1 - k.z0) * t;
-    const r = Math.max(W / img.naturalWidth, H / img.naturalHeight) * z;
+    const r = Math.max(W / img.naturalWidth, H / img.naturalHeight);
     const w = img.naturalWidth * r, h = img.naturalHeight * r;
-    const cx = k.x0 + (k.x1 - k.x0) * t, cy = k.y0 + (k.y1 - k.y0) * t;
-    const x = Math.min(0, Math.max(W - w, W / 2 - cx * w));
-    const y = Math.min(0, Math.max(H - h, H / 2 - cy * h));
-    ctx.globalAlpha = alfa;
-    ctx.drawImage(img, x, y, w, h);
-    ctx.globalAlpha = 1;
-  }
-  function ciz(p, zorla) {
-    if (!zorla && Math.abs(p - sonP) < 0.001) return;
-    sonP = p;
-    const n = SAHNE.length, gecis = 0.12;
-    ctx.fillStyle = '#0a1733';
-    ctx.fillRect(0, 0, tuval.width, tuval.height);
-    SAHNE.forEach((k, i) => {
-      const bas = i / n, son = (i + 1) / n;
-      const t = Math.min(1, Math.max(0, (p - bas + gecis) / (son - bas + gecis)));
-      let alfa = 1;
-      if (i > 0) alfa = Math.min(1, Math.max(0, (p - bas + gecis / 2) / gecis));
-      if (p < bas - gecis / 2) alfa = 0;
-      kareCiz(k, t, alfa);
-    });
+    ctx.drawImage(img, (W - w) / 2, (H - h) / 2, w, h);
   }
   addEventListener('resize', boyutla);
   addEventListener('load', () => ScrollTrigger.refresh());
@@ -297,7 +282,7 @@
       onUpdate: (st) => { document.getElementById('ilerlemeCubuk').style.width = (st.progress * 100) + '%'; },
     },
   });
-  zaman.to(durum, { p: 1, duration: 1, onUpdate: () => ciz(durum.p) }, 0);
+  zaman.to(durum, { kare: KARE_SAYISI - 1, duration: 1, onUpdate: () => ciz(durum.kare) }, 0);
   const pencere = [[0.04, 0.30], [0.36, 0.62], [0.70, 0.98]];
   gsap.utils.toArray('.ym').forEach((m, i, hepsi) => {
     const [a, b] = pencere[i];
