@@ -184,28 +184,6 @@ window.EGITIM = {
         },
       ],
     },
-    {
-      id: 'yz-araclari', ad: 'Yapay Zekâ Araçları', kisa: 'YZ Araçları', motor: 'Kodsuz yapay zekâ', renk: '#7a3fd0', yas: '10–18',
-      ozet: 'Kod yazmadan yapay zekâyı tanı: görerek, duyarak öğren; görsel, video, müzik üret, iş akışlarını otomatikleştir.',
-      dallar: [
-        {
-          ad: 'Blok Tabanlı Yapay Zekâ', kisa: 'Harezmî', rotalar: [
-            { ad: 'Makine Öğrenmesine Giriş', kur: 1, k: ['h87', 'h100', 'h101'] },
-          ],
-        },
-        {
-          ad: 'Üretken Yapay Zekâ', kisa: 'Üretim', rotalar: [
-            { ad: 'Dijital İçerik Üreticisi', kur: 1, k: ['yz58', 'yz60', 'yz56', 'yz72'] },
-            { ad: 'Kodsuz Oyun Yapımcısı', kur: 1, k: ['c105', 'c106', 'c107', 'c99'] },
-          ],
-        },
-        {
-          ad: 'Otomasyon ve Ajanlar', kisa: 'n8n', rotalar: [
-            { ad: 'Otomasyon Uzmanı', kur: 2, k: ['n54', 'n55', 'n78', 'py20', 'py79'] },
-          ],
-        },
-      ],
-    },
   ],
 };
 
