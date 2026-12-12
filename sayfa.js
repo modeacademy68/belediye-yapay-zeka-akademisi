@@ -176,22 +176,30 @@
   // Kaydırınca başkan açılıştan çekilir, köşedeki rehbere dönüşür
   gsap.to('#baskan', {
     y: -80, scale: 0.85, opacity: 0, ease: 'none',
-    scrollTrigger: { trigger: '#acilis', start: 'top top', end: 'bottom 35%', scrub: true },
+    scrollTrigger: { trigger: '#acilis', start: 'top top', end: '45% top', scrub: true },
   });
   gsap.to('.acilis-zemin', { yPercent: 12, ease: 'none', scrollTrigger: { trigger: '#acilis', start: 'top top', end: 'bottom top', scrub: true } });
-  ScrollTrigger.create({
-    trigger: '#acilis', start: 'bottom 45%',
-    onEnter: () => { rehber.classList.add('acik'); gsap.to(rehber, { opacity: 1, y: 0, duration: 0.5, ease: 'back.out(1.8)' }); },
-    onLeaveBack: () => { rehber.classList.remove('acik'); gsap.to(rehber, { opacity: 0, y: 30, duration: 0.3 }); },
-  });
+  // Açılıştaki başkan çekilirken köşedeki başkan belirir ve sayfanın sonuna kadar ziyaretçiyle birlikte iner
+  const acilisBolum = document.getElementById('acilis');
+  let yuruZaman = 0;
+  const rehberGuncelle = () => {
+    const acik = scrollY > acilisBolum.offsetHeight * 0.3;
+    rehber.classList.toggle('acik', acik);
+    if (acik) {
+      rehber.classList.add('yuruyor');
+      clearTimeout(yuruZaman);
+      yuruZaman = setTimeout(() => rehber.classList.remove('yuruyor'), 260);
+    }
+  };
+  addEventListener('scroll', rehberGuncelle, { passive: true });
+  addEventListener('resize', rehberGuncelle);
+  rehberGuncelle();
   document.querySelectorAll('[data-rehber]').forEach((b) => {
     ScrollTrigger.create({
       trigger: b, start: 'top 55%', end: 'bottom 55%',
       onToggle: (st) => { if (st.isActive) { sonBolum = b.dataset.rehber; rehberSoyle(); } },
     });
   });
-  // Rehber, sayfa ilerledikçe hafifçe zıplar
-  gsap.to('.rehber-yuz', { y: -5, duration: 1.4, ease: 'sine.inOut', yoyo: true, repeat: -1 });
 
 
   /* 3B başkan videosu: yeşil fon tarayıcıda kaldırılır */
