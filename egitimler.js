@@ -151,6 +151,21 @@
     });
   }
   function kursCip(id) { return `<button type="button" class="kc-cip${K[id].plan ? ' plan' : ''}" data-kurs="${id}">${K[id].ad}</button>`; }
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const dersTur = (x) => (/quiz|sınav/i.test(x[0]) ? ['s', 'Sınav'] : /proje/i.test(x[0]) ? ['p', 'Proje'] : /ödev|uygulama|etkinlik|oyun/i.test(x[0]) ? ['o', 'Uygulama'] : !x[1] || /^0?0:00$/.test(x[1]) ? ['o', 'Uygulama'] : ['v', 'Video']);
+  function icerikHtml(id) {
+    const c = (window.KURS_ICERIK || {})[id];
+    if (!c || !c.b.length) return K[id].plan ? '' : '<h3 class="kc-alt">Kurs içeriği</h3><p class="ki-bos">Bu kursun ders listesi yakında eklenecek.</p>';
+    const tum = c.b.reduce((t, b) => t.concat(b.d), []);
+    const say = { v: 0, o: 0, s: 0, p: 0 }; tum.forEach((x) => { say[dersTur(x)[0]]++; });
+    const ozet = [[say.v, 'video'], [say.o, 'uygulama'], [say.p, 'proje'], [say.s, 'sınav']].filter((x) => x[0]).map((x) => `<li><b>${x[0]}</b> ${x[1]}</li>`).join('');
+    return `<h3 class="kc-alt">Kurs içeriği <span>${c.b.length} bölüm · ${tum.length} ders</span></h3>
+      <ul class="ki-ozet">${ozet}</ul>
+      <div class="ki-liste">${c.b.map((b, n) => `<details class="ki-bolum"${n === 0 ? ' open' : ''}>
+        <summary><i>${n + 1}</i><b>${esc(b.ad)}</b><small>${b.d.length} ders</small></summary>
+        <ol>${b.d.map((x) => { const t = dersTur(x); return `<li class="ki-${t[0]}"><em>${t[1]}</em><span>${esc(x[0])}</span>${t[0] === 'v' && x[1] ? `<small>${x[1]}</small>` : ''}</li>`; }).join('')}</ol>
+      </details>`).join('')}</div>`;
+  }
   function kursAc(id) {
     const k = K[id];
     sonOdak = document.activeElement;
@@ -161,6 +176,7 @@
       <div class="kc-resim">${gorsel(id)}</div>
       <p class="kc-durum ${k.plan ? 'plan' : ''}">${k.plan ? 'Hazırlanıyor · programa eklenecek' : dersYazi(k)}</p>
       <h2 id="kcAd">${k.ad}</h2>
+      ${icerikHtml(id)}
       <div class="kc-iliski">
         <div><h3><span class="ok-sol" aria-hidden="true"></span>Önce bunlar</h3>${on.length ? on.map(kursCip).join('') : '<p>Önkoşulu yok; doğrudan başlayabilirsin.</p>'}</div>
         <div><h3><span class="ok-sag" aria-hidden="true"></span>Bitirince açılanlar</h3>${ac.length ? ac.map(kursCip).join('') : '<p>Bu dalın son basamağı.</p>'}</div>
@@ -173,6 +189,7 @@
     cekmece.classList.add('acik');
     cekmece.setAttribute('aria-hidden', 'false');
     document.body.classList.add('kilit');
+    $('.kc-kutu').scrollTop = 0;
     $('#kcKapat').focus();
     vurgula(id);
     history.replaceState(null, '', '#kurs=' + id);
