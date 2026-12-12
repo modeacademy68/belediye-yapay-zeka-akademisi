@@ -84,10 +84,6 @@ a{color:inherit}
 @keyframes yanip{50%{opacity:0}}
 
 /* Eğitim şeridi */
-.serit{background:var(--turuncu);overflow:hidden;padding:16px 0}
-.serit-ic{display:flex;width:max-content;animation:kay 40s linear infinite}
-.serit span{font:800 1.25rem var(--bas);color:var(--gece);padding:0 26px;white-space:nowrap}
-.serit span::after{content:"✦";margin-left:52px;font-size:.8rem;vertical-align:3px}
 @keyframes kay{to{transform:translateX(-50%)}}
 
 /* 2. Kaydırmalı yolculuk */
@@ -282,7 +278,7 @@ a.egitmen-kart:hover{transform:translateY(-6px);box-shadow:0 24px 50px rgba(10,2
 }
 
 @media (prefers-reduced-motion:reduce){
-  .serit-ic,.balon .imlec,.sokak img{animation:none}
+  .balon .imlec,.sokak img{animation:none}
   .sokak img:first-child{opacity:1}
   .balon,.rehber{opacity:1;transform:none}
   .yolculuk{height:auto}
@@ -366,3 +362,10 @@ a.egitmen-kart:hover{transform:translateY(-6px);box-shadow:0 24px 50px rgba(10,2
 .belge-koyu p{color:var(--bulut)}
 .belge-koyu .belge-etiket{color:#ffd166}
 @media (max-width:980px){.belge-izgara{grid-template-columns:1fr}.belge{padding:80px 0}}
+
+/* Robot atölyesi (ana sayfa) */
+.robot-bolum{padding:120px 0;background:var(--sis)}
+.robot-bolum .ussu-liste span{color:var(--soluk)}
+.robot-bolum .ussu-liste b{color:var(--gece)}
+.robot-bolum .ussu-gorsel{box-shadow:0 24px 56px rgba(10,23,51,.2)}
+@media (max-width:980px){.robot-bolum{padding:80px 0}}

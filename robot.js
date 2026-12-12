@@ -229,26 +229,23 @@ void loop() {
   }));
   kod.addEventListener('keydown', (e) => { if (e.key === 'Tab') { e.preventDefault(); kod.setRangeText('  ', kod.selectionStart, kod.selectionEnd, 'end'); } });
 
-  /* Parça kütüphanesi sekmeleri */
-  const PARCA = {
-    'Beyin ve güç': ['Uno R3', 'Uno R4 WiFi', 'Nano', 'Mega 2560', 'ESP32', 'Breadboard', 'Pil 7.4V', 'Pil 9V', 'LiPo', 'Anahtar'],
-    'Hareket': ['DC motor', 'L298N sürücü', 'L293D sürücü', 'Servo SG90', 'Kıskaç MG90S', 'Step motor', 'Buzzer', 'LED', 'RGB LED', 'Trafik lambası'],
-    'Sensörler': ['HC-SR04 mesafe', 'IR çizgi ×3', 'IR engel', 'LDR ışık', 'GPS NEO-6M', 'Pusula', 'INA219 akım', 'MPU6050 ivme', 'DHT11 sıcaklık', 'Toprak nem', 'Ses'],
-    'Haberleşme': ['HC-05 Bluetooth', 'IR alıcı', 'RC522 RFID'],
-    'Ekranlar': ['LCD 16×2', 'OLED', '7 segment'],
-    'Tasarım': ['Potansiyometre', 'Buton', 'Şasi', 'Palet'],
-  };
-  const sekme = $('#rbParcaSekme'); const pliste = $('#rbParcaListe');
-  if (sekme) {
-    const adlar = Object.keys(PARCA);
-    const goster = (ad) => {
-      sekme.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.textContent === ad));
-      pliste.innerHTML = PARCA[ad].map((p) => `<li>${p}</li>`).join('');
+  /* Gömülü ModeRABOT */
+  const cerceve = $('#rbGomulu');
+  if (cerceve) {
+    const KOK = 'https://modeacademy.com.tr/moderabot/#/';
+    const git = (yol) => {
+      cerceve.src = KOK + (yol || '');
+      $('#rbGomuluBaslat').hidden = true;
+      document.querySelectorAll('#rbGomuluSekme button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.yol === (yol || '')));
     };
-    sekme.innerHTML = adlar.map((a) => `<button type="button" aria-pressed="false">${a}</button>`).join('');
-    sekme.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) goster(b.textContent); });
-    goster(adlar[0]);
-    $('#rbParcaSayi').textContent = Object.values(PARCA).reduce((t, x) => t + x.length, 0);
+    $('#rbGomuluBaslat').addEventListener('click', () => git(''));
+    $('#rbGomuluSekme').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) git(b.dataset.yol); });
+    $('#rbTamEkran').addEventListener('click', () => {
+      const k = $('#rbGomuluKutu');
+      if (!cerceve.src) git('');
+      if (document.fullscreenElement) document.exitFullscreen(); else if (k.requestFullscreen) k.requestFullscreen(); else window.open(cerceve.src, '_blank', 'noopener');
+    });
+    document.querySelectorAll('[data-gomulu-yol]').forEach((a) => a.addEventListener('click', () => git(a.dataset.gomuluYol)));
   }
 
   projeSec('dengeli', true);

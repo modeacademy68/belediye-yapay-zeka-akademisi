@@ -15,9 +15,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="stil.css?v=20261213g">
-<link rel="stylesheet" href="alt-sayfa.css?v=20261213g">
-<link rel="stylesheet" href="robot.css?v=20261213g">
+<link rel="stylesheet" href="stil.css?v=20261213h">
+<link rel="stylesheet" href="alt-sayfa.css?v=20261213h">
+<link rel="stylesheet" href="robot.css?v=20261213h">
 </head>
 <body class="alt-sayfa robot-sayfa">
 
@@ -46,8 +46,8 @@
       <h1>Robot yap, kodla, yarıştır.</h1>
       <p class="as-giris">Arduino ile robot araba kur, kodla, antrenman pistinde dene ve öğretmeninin açtığı yarışmalara gönder. Hepsi tarayıcıda; malzeme almadan başla, sonra atölyede gerçeğini kur.</p>
       <div class="acilis-dugmeler">
-        <a class="dugme" href="#pist">Yarışmaya katıl</a>
-        <a class="bag bag-acik" href="#nasil">Nasıl çalışır?</a>
+        <a class="dugme" href="#moderabot">Atölyeyi aç</a>
+        <a class="bag bag-acik" href="#pist">Hızlı yarışı dene</a>
       </div>
     </div>
     <div class="rb-teknofest">
@@ -55,18 +55,51 @@
       <p>Alanını seç, takımını kur, projeni aç.</p>
       <ul><li>Robotaksi</li><li>RoboLig</li><li>İnsansız Kara Aracı</li><li>Efficiency Challenge</li></ul>
       <div class="rb-hedef"><span>Takım hedefleri</span><b>0 / 12</b><i><em></em></i></div>
-      <a class="dugme dugme-kucuk" href="#teknofest">Alanlara bak</a>
+      <a class="dugme dugme-kucuk" href="#moderabot" data-gomulu-yol="teknofest">Takımı kur</a>
     </div>
   </div>
 </section>
 
+
+<!-- ModeRABOT gömülü -->
+<section class="as-bolum rb-gomulu-bolum" id="moderabot">
+  <div class="kap">
+    <div class="bolum-ust">
+      <div>
+        <p class="ust-etiket koyu">ModeRABOT</p>
+        <h2 class="bolum-baslik">Robotunu kur,<br>yarışmaya buradan katıl.</h2>
+      </div>
+      <p class="bolum-giris">Atölyenin tamamı bu sayfanın içinde çalışır. Arabanı seç, parçaları tak, kabloları bağla, programla; sonra öğretmeninin açtığı yarışmaya arabanı gönder. Yarışmaya katılmak için ModeRABOT hesabınla giriş yaparsın.</p>
+    </div>
+    <div class="rb-gomulu">
+      <div class="rb-gomulu-ust">
+        <div class="rb-gomulu-sekme" id="rbGomuluSekme" role="group" aria-label="ModeRABOT bölümleri">
+          <button type="button" data-yol="" aria-pressed="true">Ana sayfa</button>
+          <button type="button" data-yol="garaj" aria-pressed="false">Araba yap</button>
+          <button type="button" data-yol="atolye/robot" aria-pressed="false">Atölye</button>
+          <button type="button" data-yol="saha/yeni" aria-pressed="false">Saha tasarla</button>
+          <button type="button" data-yol="yarismalar" aria-pressed="false">Yarışmalar</button>
+          <button type="button" data-yol="teknofest" aria-pressed="false">TEKNOFEST</button>
+        </div>
+        <div class="rb-gomulu-arac">
+          <button type="button" id="rbTamEkran">Tam ekran</button>
+          <a href="https://modeacademy.com.tr/moderabot/#/" target="_blank" rel="noopener">Yeni sekmede aç ↗</a>
+        </div>
+      </div>
+      <div class="rb-gomulu-cerceve" id="rbGomuluKutu">
+        <iframe id="rbGomulu" title="ModeRABOT robot atölyesi" data-src="https://modeacademy.com.tr/moderabot/#/" allow="fullscreen; bluetooth; serial; usb" allowfullscreen loading="lazy"></iframe>
+        <button type="button" class="rb-gomulu-baslat" id="rbGomuluBaslat"><b>ModeRABOT’u başlat</b><span>Atölye bu çerçevenin içinde açılır.</span></button>
+      </div>
+    </div>
+  </div>
+</section>
 
 <!-- Antrenman pisti -->
 <section class="as-bolum rb-pist-bolum" id="pist">
   <div class="kap">
     <div class="bolum-ust">
       <div>
-        <p class="ust-etiket koyu">Antrenman pisti</p>
+        <p class="ust-etiket koyu">Giriş yapmadan hızlı yarış</p>
         <h2 class="bolum-baslik">Örnek projeni seç,<br>yarışmaya katıl.</h2>
       </div>
       <p class="bolum-giris">Üç hazır projeden birini seç; kodu sol pencereye yüklenir. Önce BAŞLAT ile tek başına dene, sonra yarışmaya katıl ve dört takıma karşı üç tur at. Sayıları değiştirerek arabanı hızlandırabilirsin; fazla hız virajda pist dışına atar.</p>
@@ -134,79 +167,6 @@
     </div>
   </div>
 </section>
-
-<section class="as-bolum koyu" id="nasil">
-  <div class="kap">
-    <p class="ust-etiket">Nasıl çalışır?</p>
-    <h2 class="bolum-baslik">Beş adımda pistte</h2>
-    <ol class="as-adimlar">
-      <li><b>Proje oluştur</b><span>Ne yapacağını seç.</span></li>
-      <li><b>Parçaları tak</b><span>Tek tek, gerçekteki gibi.</span></li>
-      <li><b>Kabloları bağla</b><span>Pinleri istediğin yere.</span></li>
-      <li><b>Programla</b><span>Bloklarla ya da kodla.</span></li>
-      <li><b>Test et</b><span>Çalışıyor mu, pistte dene.</span></li>
-    </ol>
-  </div>
-</section>
-
-<section class="as-bolum" id="garaj">
-  <div class="kap">
-    <div class="bolum-ust">
-      <div>
-        <p class="ust-etiket koyu">Garaj</p>
-        <h2 class="bolum-baslik">Altı araba,<br>boş şasiden kurulur.</h2>
-      </div>
-      <p class="bolum-giris">Öğrenci arabasını seçer; şasiyi, motorları, sürücüyü ve algılayıcıları tek tek takar, kabloları bağlar, programlar ve test eder. Üç araba doğrudan bir TEKNOFEST alanına hazırlar.</p>
-    </div>
-    <div class="rb-garaj">
-      <article><h3>Çizgi izleyen araba</h3><p>Altındaki üçlü IR algılayıcıyla yerdeki siyah çizgiyi takip eder. Yarış pistleri için.</p><ul><li>Uno R3</li><li>L298N</li><li>DC motor ×2</li><li>IR çizgi ×3</li></ul></article>
-      <article><h3>Engelden kaçan araba</h3><p>Önündeki ultrasonik algılayıcıyla engeli görür, geri çekilip yön değiştirir.</p><ul><li>Uno R3</li><li>L298N</li><li>DC motor ×2</li><li>HC-SR04</li></ul></article>
-      <article><h3>Komutla sürülen araba</h3><p>Bluetooth modülüyle telefondan gelen ileri, geri, sol, sağ ve dur komutlarıyla sürülür.</p><ul><li>Uno R3</li><li>L298N</li><li>DC motor ×2</li><li>HC-05</li></ul></article>
-      <article class="tf"><span>TEKNOFEST · Robotaksi</span><h3>Robotaksi mini</h3><p>Şerit izler, durakta yolcu bekler, bariyer ve engelde durur.</p><ul><li>IR çizgi ×3</li><li>HC-SR04</li><li>L298N</li><li>Uno R3</li></ul></article>
-      <article class="tf"><span>TEKNOFEST · RoboLig</span><h3>Kargo robotu</h3><p>Bluetooth ile sürülür, servo kıskaçla kargoyu alır ve teslim alanına bırakır.</p><ul><li>Kıskaç</li><li>HC-05</li><li>L298N</li><li>Uno R3</li></ul></article>
-      <article class="tf"><span>TEKNOFEST · İnsansız Kara Aracı</span><h3>İnsansız kara aracı</h3><p>Zorlu arazide engelleri aşar, hedef noktalara ulaşır.</p></article>
-    </div>
-  </div>
-</section>
-
-<section class="as-bolum koyu" id="parcalar">
-  <div class="kap rb-ikili">
-    <div>
-      <p class="ust-etiket">Serbest atölye</p>
-      <h2 class="bolum-baslik">Boş bir kart, <span id="rbParcaSayi">41</span> parça</h2>
-      <p class="rb-acik-yazi">Öğrenci boş bir Arduino ve breadboard ile başlar, kütüphaneden istediği parçayı ekler, pinlerine tıklayarak kablolar; bloklarla ya da kodla programlar. Malzeme almadan dener, atölyede gerçeğini kurar.</p>
-      <div class="rb-sekme" id="rbParcaSekme" role="group" aria-label="Parça grupları"></div>
-      <ul class="rb-parca" id="rbParcaListe"></ul>
-    </div>
-    <div class="rb-saha">
-      <p class="ust-etiket">Saha tasarla</p>
-      <h3>Kendi yarış pistini çiz</h3>
-      <p class="rb-acik-yazi">Pistin köşe noktalarına sırayla tıklanır; çizgi kendiliğinden kapanır ve yumuşar. Dört saha türü var: çizgi izleme, engel, komut ve hedef, kargo taşıma.</p>
-      <ul class="rb-etiketler"><li>Koni</li><li>Kasa</li><li>Ahşap blok</li><li>Bariyer</li><li>Hedef</li><li>Başlangıç</li><li>Durak</li><li>Çamur</li><li>Kargo al</li><li>Teslim</li></ul>
-      <h4>Yarışma kurallarını öğretmen belirler</h4>
-      <ul class="rb-kurallar"><li>Tur sayısı ve süre sınırı</li><li>Çarpma ve çizgiden çıkma cezası</li><li>Diskalifiye koşulları</li><li>Sahanın gerçek ölçüsü (cm)</li></ul>
-    </div>
-  </div>
-</section>
-
-<section class="as-bolum" id="teknofest">
-  <div class="kap">
-    <div class="bolum-ust">
-      <div>
-        <p class="ust-etiket koyu">TEKNOFEST hazırlık merkezi</p>
-        <h2 class="bolum-baslik">Alanını seç, takımını kur,<br>gerekenleri işaretle.</h2>
-      </div>
-      <p class="bolum-giris">Her alan için sitede kurulabilen bir araç ve alıştırma sahası var. Takım on iki alıştırma hedefini tamamlayarak ilerler.</p>
-    </div>
-    <div class="rb-alanlar">
-      <article><span>3–6 kişi + 1 danışman</span><h3>Robotaksi: binek otonom araç</h3><p>Sürücüsüz araç trafik işaret ve ışıklarına uyar, şeritte kalır, durakta yolcu alıp bırakır, engellerden kaçar ve kurallara uygun park eder.</p></article>
-      <article><span>2–5 kişi + 1 danışman</span><h3>RoboLig</h3><p>Robotlar sahada puanlı görevler yapar: kargo taşıma, belirli rotalarda ilerleme, rampadan geçme. Takımlar topladıkları puanla sıralanır.</p></article>
-      <article><span>3–6 kişi + 1 danışman</span><h3>İnsansız kara aracı</h3><p>Araç zorlu arazide görev yapar: engelleri aşar, hedef noktalara ulaşır, otonom karar verir.</p></article>
-      <article><span>3–6 kişi + 1 danışman</span><h3>Efficiency Challenge</h3><p>Takım kendi elektrikli aracını tasarlar; amaç parkuru belirlenen sürede en az enerjiyle tamamlamaktır.</p></article>
-    </div>
-    <p class="rb-dis"><a class="bag" href="https://modeacademy.com.tr/moderabot/#/" target="_blank" rel="noopener">Atölyenin tamamını ModeRABOT’ta aç ↗</a></p>
-  </div>
-</section>
 </main>
 
 <footer class="alt">
@@ -215,7 +175,7 @@
   <p class="not">Öneri taslağıdır. Pist, gerçek robot yazılımının basitleştirilmiş bir benzetimidir.</p>
 </footer>
 
-<script src="robot.js?v=20261213g"></script>
-<script src="menu.js?v=20261213g"></script>
+<script src="robot.js?v=20261213h"></script>
+<script src="menu.js?v=20261213h"></script>
 </body>
 </html>

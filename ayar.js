@@ -26,6 +26,7 @@ window.SAYFA = {
     sss: 'Aklına takılanı sor; yanıtı burada.',
     egitmen: 'Öğretmenlerimiz de burada; her öğrenci yakından takip ediliyor.',
     ussu: 'Takımını Proje Üssü’nde kendin kur, yarışmaya hazırlan.',
+    robot: 'Robotunu kur, yarışmaya evinden katıl.',
     sertifika: 'Başarıyla bitirdiğin her kurs için sertifikan hazır.',
     yol: 'Lise yıllarını bir portfolyoya dönüştürmenin yolu bu.',
     takvim: 'Bu dönemin takvimi burada. Kaçırma!',
