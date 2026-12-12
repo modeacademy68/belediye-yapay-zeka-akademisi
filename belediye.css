@@ -2,7 +2,7 @@
 .bl-sayilar{list-style:none;display:flex;flex-wrap:wrap;gap:14px 40px;margin-top:44px}
 .bl-sayilar b{display:block;font:800 clamp(1.8rem,3.4vw,2.8rem)/1 var(--bas);color:#ffd166}
 .bl-sayilar span{color:var(--bulut);font-size:.95rem}
-.bl-kartlar{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
+.bl-kartlar{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:44px}
 .bl-kartlar article{background:var(--sis);border-radius:20px;padding:26px;border-top:4px solid var(--turuncu)}
 .bl-kartlar h3,.bl-alt h3,.bl-ekip h3{font:800 1.2rem/1.2 var(--bas);color:var(--gece);margin-bottom:8px}
 .bl-kartlar p{color:var(--soluk)}
