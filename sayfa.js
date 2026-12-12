@@ -132,24 +132,11 @@
     }, 32);
   }
 
-  /* Köşedeki rehber başkan */
-  const rehber = document.getElementById('rehber');
-  const rehberBalon = document.getElementById('rehberBalon');
-  let sonBolum = '';
-  function rehberSoyle(metin) {
-    if (!metin) metin = (A.rehber || {})[sonBolum];
-    if (!metin || rehberBalon.textContent === metin) return;
-    rehberBalon.textContent = metin;
-    if (sesli) { acilisBitti = true; konus(metin); }
-    if (window.gsap && !azHareket) gsap.fromTo(rehberBalon, { opacity: 0, y: 10, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.4, ease: 'back.out(2)' });
-  }
-  document.getElementById('rehberYuz').addEventListener('click', () => {
-    document.getElementById('acilis').scrollIntoView({ behavior: azHareket ? 'auto' : 'smooth' });
-  });
+  /* Köşedeki rehber başkan: rehber.js */
+  const rehberSoyle = (m) => window.rehberSoyle && window.rehberSoyle(m);
 
   if (azHareket || !window.gsap) {
     balon.style.opacity = 1; satirYaz();
-    rehber.classList.add('acik');
     return;
   }
   gsap.registerPlugin(ScrollTrigger);
@@ -173,33 +160,7 @@
     });
   }
 
-  // Kaydırınca başkan açılıştan çekilir, köşedeki rehbere dönüşür
-  gsap.to('#baskan', {
-    y: -80, scale: 0.85, opacity: 0, ease: 'none',
-    scrollTrigger: { trigger: '#acilis', start: 'top top', end: '45% top', scrub: true },
-  });
   gsap.to('.acilis-zemin', { yPercent: 12, ease: 'none', scrollTrigger: { trigger: '#acilis', start: 'top top', end: 'bottom top', scrub: true } });
-  // Açılıştaki başkan çekilirken köşedeki başkan belirir ve sayfanın sonuna kadar ziyaretçiyle birlikte iner
-  const acilisBolum = document.getElementById('acilis');
-  let yuruZaman = 0;
-  const rehberGuncelle = () => {
-    const acik = scrollY > acilisBolum.offsetHeight * 0.3;
-    rehber.classList.toggle('acik', acik);
-    if (acik) {
-      rehber.classList.add('yuruyor');
-      clearTimeout(yuruZaman);
-      yuruZaman = setTimeout(() => rehber.classList.remove('yuruyor'), 260);
-    }
-  };
-  addEventListener('scroll', rehberGuncelle, { passive: true });
-  addEventListener('resize', rehberGuncelle);
-  rehberGuncelle();
-  document.querySelectorAll('[data-rehber]').forEach((b) => {
-    ScrollTrigger.create({
-      trigger: b, start: 'top 55%', end: 'bottom 55%',
-      onToggle: (st) => { if (st.isActive) { sonBolum = b.dataset.rehber; rehberSoyle(); } },
-    });
-  });
 
 
   /* 3B başkan videosu: yeşil fon tarayıcıda kaldırılır */

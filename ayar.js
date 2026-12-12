@@ -19,19 +19,19 @@ window.SAYFA = {
 
   // Kaydırırken köşedeki rehber başkanın bölüm bölüm söyledikleri
   rehber: {
-    yolculuk: 'Şimdi Çubuk’un üzerinden bir pencereye uçalım.',
-    egitimler: 'Bir alan seç; hangi kursu hangi sırayla alacağını göstereyim.',
-    ornek: 'Derslerin içi böyle görünüyor. Bir göz at!',
-    belediye: 'Belediyemiz duyurur ve onaylar; sonuçları tek ekrandan izleriz.',
-    sss: 'Aklına takılanı sor; yanıtı burada.',
-    egitmen: 'Öğretmenlerimiz de burada; her öğrenci yakından takip ediliyor.',
-    ussu: 'Takımını Proje Üssü’nde kendin kur, yarışmaya hazırlan.',
-    robot: 'Robotunu kur, yarışmaya evinden katıl.',
-    sertifika: 'Başarıyla bitirdiğin her kurs için sertifikan hazır.',
-    yol: 'Lise yıllarını bir portfolyoya dönüştürmenin yolu bu.',
-    takvim: 'Bu dönemin takvimi burada. Kaçırma!',
+    yolculuk: 'Şimdi Çubuk’un üzerinden bir [pencereye] uçalım.',
+    egitimler: 'Bir [alan seç]; hangi kursu hangi sırayla alacağını göstereyim.',
+    ornek: '[Derslerin içi] böyle görünüyor. Bir göz at!',
+    belediye: 'Belediyemiz duyurur ve onaylar; sonuçları [tek ekrandan] izleriz.',
+    sss: 'Aklına takılanı [sor]; yanıtı burada.',
+    egitmen: 'Öğretmenlerimiz de burada; her öğrenci [yakından] takip ediliyor.',
+    ussu: 'Takımını Proje Üssü’nde [kendin kur], yarışmaya hazırlan.',
+    robot: '[Robotunu kur], yarışmaya evinden katıl.',
+    sertifika: 'Başarıyla bitirdiğin her kurs için [sertifikan] hazır.',
+    yol: 'Lise yıllarını bir [portfolyoya] dönüştürmenin yolu bu.',
+    takvim: 'Bu dönemin [takvimi] burada. Kaçırma!',
     aile: 'Aileler için de her şeyi düşündük.',
-    kapanis: 'Başvuru ücretsiz. Seni aramızda görmek istiyorum!',
+    kapanis: 'Başvuru [ücretsiz]. Seni aramızda görmek istiyorum!',
   },
 
   // Alanlara göre sıralı kurs yolları
