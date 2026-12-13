@@ -28,7 +28,7 @@
   const sekme = document.getElementById('alanSekme');
   const panel = document.getElementById('yolPanel');
   /* Grup kartı: kapak + kurs sayısı + seviye çizgisi; karta tıklayınca sıralı kurslar aşağıda açılır */
-  const KAPAK = { oyun: 'u47', 'c-ailesi': 'cpp108', n8n: 'n54' };
+  const KAPAK = { oyun: 'u47', 'c-ailesi': 'cpp108', n8n: 'n54', 'elektrikli-araba': 'f102', pictoblox: 'h101', python: 'py79' };
   const svNo = (k) => (k.seviye === 'Başlangıç' ? 1 : k.seviye === 'Orta' ? 2 : 3);
   sekme.innerHTML = yollar.map((y, i) => {
     const ilk = y.kurslar[0], son = y.kurslar[y.kurslar.length - 1];

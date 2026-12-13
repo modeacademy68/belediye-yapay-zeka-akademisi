@@ -200,3 +200,78 @@ button.gk{font:inherit;border:0;text-align:left;cursor:pointer;width:100%}
   .ok p{font-size:.9rem}
   .ok .kapi-git::after{width:28px;height:28px}
 }
+
+/* ── Tasarım gözden geçirmesi (14.12) ── */
+/* Başlıklarda harfler birbirine değmesin */
+.bolum-baslik{letter-spacing:-.022em;line-height:1.03}
+.kapanis h2{letter-spacing:-.022em;line-height:1.03}
+.bolum-ust{align-items:end}
+.bolum-ust .bolum-giris{padding-bottom:6px}
+.one-rozet{font:700 .8125rem/1 var(--gov);letter-spacing:.08em}
+
+/* Ulusal hedef şeridi: eşit sütunlar, ince ayırıcılar */
+.hedef{padding:40px 0}
+.hedef-izgara{grid-template-columns:minmax(0,1fr) minmax(0,1.55fr);gap:48px}
+.hedef h2{max-width:none;font-size:clamp(1.45rem,2.2vw,1.9rem);text-wrap:balance}
+.hedef-sayilar{gap:0}
+.hedef-sayilar li{padding:4px 0 4px 22px;border-left:1.5px solid rgba(10,23,51,.28)}
+.hedef-sayilar b{font-size:clamp(1.5rem,2.4vw,2.1rem);white-space:nowrap}
+.hedef-sayilar span{display:block;margin-top:6px;line-height:1.3;padding-right:12px}
+
+/* Vitrin başlığı */
+.vitrin .bolum-ust{margin-bottom:44px}
+
+/* Örnek dersler: açık zemin, beyaz kartlar (iki koyu bölüm art arda gelmesin) */
+.ornek{background:var(--sis);color:var(--murekkep)}
+.ornek .bolum-baslik{color:var(--gece)}
+.ornek-izgara{margin-top:44px;gap:20px}
+.ornek-kart{background:#fff;color:var(--murekkep);border-radius:20px;padding:12px 12px 18px;box-shadow:0 8px 26px rgba(10,23,51,.06);transition:transform .25s,box-shadow .25s}
+.ornek-kart:hover{transform:translateY(-5px);box-shadow:0 22px 46px rgba(10,23,51,.14)}
+.ornek-ekran{border-radius:12px;border:0;box-shadow:none;aspect-ratio:16/9;background:var(--derin)}
+.ornek-oynat{background:linear-gradient(180deg,rgba(10,23,51,0) 45%,rgba(10,23,51,.38))}
+.ornek-oynat::after{content:"";position:absolute;left:12px;bottom:12px;width:40px;height:40px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6.5v11l9-5.500z' fill='%230a1733'/%3E%3C/svg%3E") center/22px no-repeat;box-shadow:0 6px 16px rgba(10,23,51,.3);transition:transform .25s}
+.ornek-kart:hover .ornek-oynat::after{transform:scale(1.1)}
+.ornek-etiket,.ornek-kart b,.ornek-ders{padding:0 6px}
+.ornek-etiket{color:#b25e06;font-size:.8125rem;margin-top:2px}
+.ornek-kart b{color:var(--gece)}
+.ornek-ders{color:var(--soluk)}
+.ornek-not{color:var(--soluk);opacity:1;margin-top:22px}
+
+/* Lise yol haritası */
+.yol .bolum-giris.acik{margin-top:0}
+.yol-liste{margin-top:44px}
+.yol-gorseller{margin-top:22px}
+.yol-gorseller figure{aspect-ratio:auto;height:clamp(220px,26vw,340px)}
+
+/* Sertifika: dengeli iki kart */
+.belge-izgara{margin-top:44px}
+@media (min-width:981px){.belge-izgara{grid-template-columns:1fr 1fr}}
+
+/* Sık sorulan sorular: sol sütun sayfayla birlikte kalır */
+.sss-izgara>div:first-child{position:sticky;top:110px}
+.sss-dugme{display:inline-block;margin-top:26px}
+
+/* Kapanış */
+.kapanis h2{margin-bottom:18px}
+.kapanis-alt{font-size:1.12rem;color:var(--bulut);max-width:48ch;margin:0 auto 34px}
+.kapanis-eylem{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:16px 28px}
+
+/* Altbilgi */
+.alt.alt2{padding-bottom:64px}
+
+@media (max-width:980px){
+  .sss-izgara>div:first-child{position:static}
+}
+@media (max-width:820px){
+  .hedef-izgara{grid-template-columns:1fr;gap:22px}
+  .hedef-sayilar{grid-template-columns:1fr 1fr;row-gap:18px}
+  .vitrin .bolum-ust{margin-bottom:28px}
+  .yol-gorseller figure{height:auto;aspect-ratio:16/9}
+  .ornek-izgara{margin-top:28px}
+  .kapanis-alt{font-size:1rem}
+}
+@media (max-width:620px){
+  .ornek-kart{padding:8px 8px 14px;border-radius:16px}
+  .ornek-oynat::after{width:32px;height:32px;left:8px;bottom:8px;background-size:18px}
+  .ornek-etiket,.ornek-kart b,.ornek-ders{padding:0 4px}
+}
