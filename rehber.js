@@ -31,10 +31,9 @@
 
   /* Bölümler: ad ve o bölümde başkanın duruşu (kare no) */
   const BOLUM = [
-    ['yolculuk', 'Çubuk', 84], ['egitimler', 'Kurs grupları', 40], ['ornek', 'Örnek dersler', 24],
-    ['sertifika', 'Sertifika', 67], ['yol', 'Yol haritası', 88], ['robot', 'Robot atölyesi', 40],
-    ['ussu', 'Proje Üssü', 8], ['egitmen', 'Eğitmenler', 67], ['belediye', 'Belediye', 40],
-    ['takvim', 'Takvim', 24], ['aile', 'Aileler', 67], ['sss', 'Sorular', 56], ['kapanis', 'Başvuru', 88],
+    ['yolculuk', 'Çubuk', 84], ['egitimler', 'Kurs grupları', 40], ['robot', 'Robot ve Proje Üssü', 8],
+    ['ornek', 'Örnek dersler', 24], ['yol', 'Yol haritası', 88], ['sertifika', 'Sertifika', 67],
+    ['belediye', 'Belediye ve eğitmenler', 40], ['aile', 'Aileler', 67], ['sss', 'Sorular', 56], ['kapanis', 'Başvuru', 88],
   ].map((b) => ({ id: b[0], ad: b[1], poz: b[2], el: $('[data-rehber="' + b[0] + '"]') })).filter((b) => b.el);
   [0, 8, 24, 40, 56, 67, 84, 88].forEach(iste);
   const hepsiniYukle = () => { let i = 0; const t = setInterval(() => { for (let k = 0; k < 8 && i < N; k++, i++) iste(i); if (i >= N) clearInterval(t); }, 90); };
@@ -94,7 +93,7 @@
 
   function olc() {
     const vw = innerWidth, vh = innerHeight, dar = vw < 820;
-    const dh = dar ? Math.max(150, Math.min(210, vh * 0.25)) : Math.max(260, Math.min(440, vh * 0.47));
+    const dh = dar ? Math.max(150, Math.min(210, vh * 0.25)) : Math.max(200, Math.min(300, vh * 0.33));
     const dw = dh * 9 / 16;
     const ch = dar ? vh * 0.56 : Math.min(vh * 0.8, 800), cw = ch * 9 / 16;
     G = {
@@ -179,7 +178,7 @@
       }
     }
     const goster = yerlesti && aktif >= 0;
-    balon.classList.toggle('acik', goster && (!G.dar || simdi - balonAn < 4200));
+    balon.classList.toggle('acik', goster && simdi - balonAn < (G.dar ? 4200 : 6500));
     ray.classList.toggle('acik', goster);
     ciz(kare);
     sonSy = sy;

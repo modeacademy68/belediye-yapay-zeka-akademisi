@@ -20,13 +20,13 @@ window.SAYFA = {
   // Kaydırırken köşedeki rehber başkanın bölüm bölüm söyledikleri
   rehber: {
     yolculuk: 'Şimdi Çubuk’un üzerinden bir [pencereye] uçalım.',
-    egitimler: 'Bir [alan seç]; hangi kursu hangi sırayla alacağını göstereyim.',
+    egitimler: 'Bir [grup seç]; hangi kursu hangi sırayla alacağını göstereyim.',
     ornek: '[Derslerin içi] böyle görünüyor. Bir göz at!',
-    belediye: 'Belediyemiz duyurur ve onaylar; sonuçları [tek ekrandan] izleriz.',
+    belediye: 'Belediyemiz duyurur, öğretmenlerimiz atölye açar; sonuçları [tek ekrandan] izleriz.',
     sss: 'Aklına takılanı [sor]; yanıtı burada.',
     egitmen: 'Öğretmenlerimiz de burada; her öğrenci [yakından] takip ediliyor.',
     ussu: 'Takımını Proje Üssü’nde [kendin kur], yarışmaya hazırlan.',
-    robot: '[Robotunu kur], yarışmaya evinden katıl.',
+    robot: '[Robotunu kur], takımını Proje Üssü’nde topla, yarışmaya hazırlan.',
     sertifika: 'Başarıyla bitirdiğin her kurs için [sertifikan] hazır.',
     yol: 'Lise yıllarını bir [portfolyoya] dönüştürmenin yolu bu.',
     takvim: 'Bu dönemin [takvimi] burada. Kaçırma!',

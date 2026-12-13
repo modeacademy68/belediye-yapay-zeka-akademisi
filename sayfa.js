@@ -27,7 +27,27 @@
   }));
   const sekme = document.getElementById('alanSekme');
   const panel = document.getElementById('yolPanel');
-  sekme.innerHTML = yollar.map((y, i) => `<button type="button" role="tab" class="alan-dugme${i ? '' : ' secili'}" aria-selected="${!i}" data-i="${i}"><b>${y.ad}</b><span>${y.kurslar.length} kurs · ${y.yas} yaş</span></button>`).join('');
+  /* Grup kartı: kapak + kurs sayısı + seviye çizgisi; karta tıklayınca sıralı kurslar aşağıda açılır */
+  const KAPAK = { oyun: 'u47', 'c-ailesi': 'cpp108', n8n: 'n54' };
+  const svNo = (k) => (k.seviye === 'Başlangıç' ? 1 : k.seviye === 'Orta' ? 2 : 3);
+  sekme.innerHTML = yollar.map((y, i) => {
+    const ilk = y.kurslar[0], son = y.kurslar[y.kurslar.length - 1];
+    const kapak = (EK[KAPAK[y.id]] || ilk).g;
+    return `<button type="button" role="tab" class="gk${i ? '' : ' secili'}" aria-selected="${!i}" data-i="${i}">
+      <span class="gk-kapak"><img src="img/yol/${kapak}.webp" alt="" loading="lazy"><span class="gk-say">${y.kurslar.length} kurs</span></span>
+      <b>${y.ad}</b>
+      <span class="gk-ozet">${y.ozet}</span>
+      <span class="gk-adim" aria-hidden="true">${y.kurslar.map((k) => `<i class="s-${svNo(k)}"></i>`).join('')}</span>
+      <span class="gk-alt"><i>${y.yas} yaş</i><i>${ilk.seviye === son.seviye ? ilk.seviye : ilk.seviye + ' → ' + son.seviye}</i></span>
+    </button>`;
+  }).join('');
+  if (yollar.length > 6) {
+    sekme.classList.add('kisa');
+    const t = document.createElement('button');
+    t.type = 'button'; t.className = 'gk-tumu'; t.textContent = 'Tüm grupları göster (' + yollar.length + ')';
+    t.addEventListener('click', () => { sekme.classList.remove('kisa'); t.remove(); });
+    sekme.after(t);
+  }
   function yolGoster(i, ilk) {
     const y = yollar[i];
     const ders = y.kurslar.reduce((t, k) => t + (k.ders || 0), 0);
@@ -47,13 +67,15 @@
           </a>
         </li>`).join('')}
       </ol>
-      <p class="yol-alt"><span>Gruptaki kursları sırayla al: her kurs bir sonrakinin temelidir.</span> <a class="bag" href="egitimler.html#kurs-gruplari">Tüm kurs grupları</a></p>`;
+      <p class="yol-alt"><span>Gruptaki kursları sırayla al: her kurs bir sonrakinin temelidir.</span> <span class="yol-eylem"><a class="bag yol-don" href="#egitimler">Gruplara dön</a> <a class="bag" href="egitimler.html#kurs-gruplari">Eğitim haritası</a></span></p>`;
     if (!ilk && window.gsap && !azHareket) gsap.from(panel.querySelectorAll('.adim'), { opacity: 0, x: -24, duration: 0.4, stagger: 0.05, ease: 'power2.out' });
   }
   sekme.addEventListener('click', (e) => {
-    const d = e.target.closest('.alan-dugme'); if (!d) return;
-    sekme.querySelectorAll('.alan-dugme').forEach((x) => { x.classList.toggle('secili', x === d); x.setAttribute('aria-selected', x === d); });
+    const d = e.target.closest('.gk'); if (!d) return;
+    sekme.querySelectorAll('.gk').forEach((x) => { x.classList.toggle('secili', x === d); x.setAttribute('aria-selected', x === d); });
     yolGoster(+d.dataset.i);
+    const pr = panel.getBoundingClientRect();
+    if (pr.top > innerHeight * 0.62 || pr.top < 80) panel.scrollIntoView({ behavior: azHareket ? 'auto' : 'smooth', block: 'start' });
     rehberSoyle(yollar[+d.dataset.i].ad + ' grubunda ' + yollar[+d.dataset.i].kurslar.length + ' kurs var. 1’den başla!');
   });
   yolGoster(0, true);
@@ -270,6 +292,7 @@
   gsap.from('.adim', { y: 40, opacity: 0, duration: 0.6, stagger: 0.06, ease: 'power2.out', scrollTrigger: { trigger: '#yolPanel', start: 'top 80%' } });
   gsap.from('.ornek-kart', { y: 50, opacity: 0, duration: 0.7, stagger: 0.08, ease: 'power2.out', scrollTrigger: { trigger: '#ornekIzgara', start: 'top 80%' } });
   gsap.from('.yol-liste li', { y: 60, opacity: 0, duration: 0.7, stagger: 0.12, ease: 'power2.out', scrollTrigger: { trigger: '.yol-liste', start: 'top 80%' } });
-  gsap.from('.takvim-liste li', { x: -40, opacity: 0, duration: 0.6, stagger: 0.08, ease: 'power2.out', scrollTrigger: { trigger: '.takvim-liste', start: 'top 80%' } });
+  gsap.from('.vitrin .one-cikan', { y: 50, opacity: 0, duration: 0.7, stagger: 0.12, ease: 'power2.out', scrollTrigger: { trigger: '.vitrin', start: 'top 78%' } });
+  gsap.from('.ok', { y: 50, opacity: 0, duration: 0.7, stagger: 0.1, ease: 'power2.out', scrollTrigger: { trigger: '.ortak-izgara', start: 'top 82%' } });
   gsap.fromTo('.kapanis-zemin', { scale: 1.15 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '.kapanis', start: 'top bottom', end: 'bottom bottom', scrub: true } });
 })();
