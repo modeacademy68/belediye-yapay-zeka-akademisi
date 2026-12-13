@@ -1,0 +1,47 @@
+/* Alt sayfalar: ana sayfayla aynı başlık ritmi ve altbilgi (14.12) */
+:root{--turkuaz:#f28c28}
+.bolum-baslik,.as-acilis h1,.eh-acilis h1,.eg-kimlik h1{letter-spacing:-.022em;line-height:1.04}
+
+/* Açılışta sağ sütun görseli */
+.acilis-iki{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:56px;align-items:center}
+.acilis-gorsel{position:relative;border-radius:26px;overflow:hidden;aspect-ratio:4/3;box-shadow:0 30px 70px rgba(0,0,0,.4);border:1px solid rgba(201,214,238,.2)}
+.acilis-gorsel img{width:100%;height:100%;object-fit:cover;display:block}
+.acilis-gorsel figcaption{position:absolute;left:14px;bottom:14px;background:rgba(10,23,51,.78);color:#fff;font:600 .8125rem var(--gov);padding:7px 12px;border-radius:999px}
+.acilis-mozaik{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;transform:rotate(-3deg)}
+.acilis-mozaik img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;box-shadow:0 14px 34px rgba(0,0,0,.4);display:block}
+.acilis-mozaik img:nth-child(3n+2){transform:translateY(18px)}
+
+/* Robot atölyesi çerçevesi: boş koyu alan yerine atölye görseli */
+.rb-gomulu-baslat{background:linear-gradient(180deg,rgba(10,23,51,.72),rgba(10,23,51,.9)),url(img/ussu/alan-robolig.webp) center/cover}
+
+/* Altbilgi */
+.alt.alt2{text-align:left;padding:68px 0 56px}
+.alt-izgara{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.25fr;gap:40px;padding-bottom:38px;border-bottom:1px solid rgba(201,214,238,.18)}
+.alt-kimlik{display:flex;align-items:center;gap:16px;align-self:start}
+.alt-kimlik .alt-logo{margin:0;width:62px;flex:none;border-radius:14px;padding:5px;background:#fff}
+.alt-kimlik b{display:block;font:800 1.15rem/1.2 var(--bas);color:#fff}
+.alt-kimlik span{font-size:.9rem}
+.alt2 nav,.alt-basvur{display:grid;align-content:start;justify-items:start}
+.alt-basvur{gap:10px}
+.alt2 nav b,.alt-basvur b{font:700 .8125rem var(--gov);letter-spacing:.06em;text-transform:uppercase;color:var(--turuncu);margin-bottom:8px}
+.alt2 nav a{color:var(--bulut);text-decoration:none;display:inline-flex;align-items:center;min-height:40px}
+.alt2 nav a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
+.alt-basvur p{font-size:.92rem;max-width:30ch}
+.alt-basvur .dugme{margin-top:6px;color:var(--gece)}
+.alt2 .alt-son{padding-top:24px}
+.alt2 .alt-son .not{margin:0;max-width:none;text-align:left}
+
+@media (max-width:980px){
+  .acilis-iki{grid-template-columns:1fr;gap:34px}
+  .acilis-mozaik{transform:none;max-width:560px}
+  .alt-izgara{grid-template-columns:1fr 1fr;gap:30px 24px}
+  .alt-kimlik,.alt-basvur{grid-column:1/-1}
+}
+@media (max-width:620px){
+  .acilis-mozaik{gap:8px}
+  .acilis-mozaik img:nth-child(n+7){display:none}
+  .alt.alt2{padding:48px 0 40px}
+}
+.acilis-iki .bl-sayilar{gap:14px 26px}
+.acilis-iki .bl-sayilar b{font-size:clamp(1.6rem,2.5vw,2.2rem)}
+.acilis-iki .bl-sayilar span{font-size:.875rem}

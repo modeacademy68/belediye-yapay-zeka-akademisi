@@ -18,6 +18,7 @@
 <link rel="stylesheet" href="stil.css?v=20261213g">
 <link rel="stylesheet" href="alt-sayfa.css?v=20261213g">
 <link rel="stylesheet" href="egitimler.css?v=20261213k">
+<link rel="stylesheet" href="ortak.css?v=20261214c">
 </head>
 <body class="alt-sayfa">
 
@@ -40,7 +41,8 @@
 
 <main>
 <section class="eh-acilis">
-  <div class="kap">
+  <div class="kap acilis-iki">
+   <div>
     <p class="ust-etiket">Eğitim haritası</p>
     <h1>Bir grup seç,<br>kursları sırayla al.</h1>
     <p class="eh-giris">Kurslar 16 grupta toplanır. Bir grubu açınca kursları hangi sırayla alacağını, bir kursa tıklayınca önkoşullarını ve hangi kursların önünü açtığını görürsün.</p>
@@ -50,6 +52,8 @@
       <input id="kursAra" type="search" placeholder="Kurs ara: Python, Blender, Arduino…" autocomplete="off">
       <ul id="araSonuc" class="eh-ara-sonuc" hidden></ul>
     </label>
+   </div>
+   <div class="acilis-mozaik" aria-hidden="true"><img src="img/yol/47.webp" alt="" loading="eager"><img src="img/yol/cpp108.webp" alt="" loading="eager"><img src="img/yol/79.webp" alt="" loading="eager"><img src="img/yol/54.webp" alt="" loading="eager"><img src="img/yol/102.webp" alt="" loading="eager"><img src="img/yol/101.webp" alt="" loading="eager"><img src="img/yol/py89.webp" alt="" loading="eager"><img src="img/yol/be.webp" alt="" loading="eager"><img src="img/yol/100.webp" alt="" loading="eager"></div>
   </div>
 </section>
 
@@ -158,10 +162,34 @@ print()</textarea>
   </div>
 </aside>
 
-<footer class="alt">
-  <img class="alt-logo" src="img/cubuk-logo.webp" alt="Çubuk Belediyesi logosu" width="191" height="200" loading="lazy">
-  <p>Çubuk Belediyesi · Gençlik Bilişim Atölyesi</p>
-  <p class="not">Öneri taslağıdır. “Hazırlanıyor” etiketli kurslar programa eklenecek modüllerdir; ders sayıları mevcut kurslara aittir.</p>
+<footer class="alt alt2">
+  <div class="kap alt-izgara">
+    <div class="alt-kimlik">
+      <a href="index.html" aria-label="Ana sayfa"><img class="alt-logo" src="img/cubuk-logo.webp" alt="Çubuk Belediyesi logosu" width="191" height="200" loading="lazy"></a>
+      <p><b>Gençlik Bilişim Atölyesi</b><span>Çubuk Belediyesi</span></p>
+    </div>
+    <nav aria-label="Atölye">
+      <b>Atölye</b>
+      <a href="egitimler.html" aria-current="page">Eğitim haritası</a>
+      <a href="robot-atolyesi.html">Robot atölyesi</a>
+      <a href="proje-ussu.html">Proje Üssü</a>
+    </nav>
+    <nav aria-label="Bilgi">
+      <b>Bilgi</b>
+      <a href="belediye.html">Belediye için</a>
+      <a href="egitmen.html">Eğitmenler için</a>
+      <a href="index.html#aile">Aileler için</a>
+      <a href="index.html#sss">Sık sorulan sorular</a>
+    </nav>
+    <div class="alt-basvur">
+      <b>Başvuru</b>
+      <p>10–18 yaş arası Çubuklu gençler için ücretsiz. Formu öğrenci ya da veli doldurur.</p>
+      <a class="dugme dugme-kucuk" href="basvuru.html">Ücretsiz başvur</a>
+    </div>
+  </div>
+  <div class="kap alt-son">
+    <p class="not">Öneri taslağıdır. “Hazırlanıyor” etiketli kurslar programa eklenecek modüllerdir; ders sayıları mevcut kurslara aittir.</p>
+  </div>
 </footer>
 
 <script src="egitim-veri.js?v=20261213g"></script>
