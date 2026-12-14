@@ -106,16 +106,37 @@
     if (bv) bv.muted = !acik;
   }
   if (!bv) dinle.hidden = true;
+  /* Başkanı dinle: tam konuşma videosu oynar, balonda cümleler konuşmayla birlikte ilerler */
+  const KISA = bv ? bv.getAttribute('src') : '';
+  const KONUSMA = 'video/baskan-konusma.mp4?v=1';
+  const ALTYAZI = A.konusmaTam || [];
+  let altNo = -1;
+  function altyaziGuncelle() {
+    if (!sesli) return;
+    let n = -1;
+    for (let i = 0; i < ALTYAZI.length; i++) if (bv.currentTime >= ALTYAZI[i][0]) n = i;
+    if (n !== altNo && n >= 0) { altNo = n; balonYazi.textContent = ALTYAZI[n][1]; }
+  }
+  function konusmaBitir() {
+    if (!sesli) return;
+    sesDurum(false);
+    bv.removeEventListener('timeupdate', altyaziGuncelle);
+    bv.loop = true; bv.src = KISA; bv.load(); bv.play().catch(() => {});
+    satirNo = 0; altNo = -1;
+    satirYaz();
+  }
   dinle.addEventListener('click', () => {
-    if (sesli) { sesDurum(false); return; }
-    sesDurum(true);
-    bv.currentTime = 0;
-    bv.play().catch(() => {});
-    satirNo = 0;
+    if (sesli) { konusmaBitir(); return; }
     clearInterval(yaziZaman); clearTimeout(sonrakiZaman);
     balon.style.opacity = 1;
-    satirYaz();
+    sesDurum(true);
+    altNo = -1;
+    bv.loop = false; bv.src = KONUSMA; bv.load();
+    bv.addEventListener('timeupdate', altyaziGuncelle);
+    bv.play().catch(() => {});
+    if (ALTYAZI.length) balonYazi.textContent = ALTYAZI[0][1];
   });
+  if (bv) bv.addEventListener('ended', konusmaBitir);
 
   /* Yürüyüş: konuşma ilk kez okunurken başkan yürür, Çubuk görüntüleri akar */
   const acilisEl = document.getElementById('acilis');

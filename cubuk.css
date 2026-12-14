@@ -276,3 +276,8 @@ button.gk{font:inherit;border:0;text-align:left;cursor:pointer;width:100%}
   .ornek-etiket,.ornek-kart b,.ornek-ders{padding:0 4px}
 }
 .hedef-not{margin-top:10px;font-size:.875rem;font-weight:600;opacity:.8}
+
+/* Telefonda konuşma balonu ekranın içinde kalır */
+@media (max-width:720px){
+  .balon{left:calc(10px - (100vw - 218px)/2);width:150px;font-size:.84rem;padding:10px 12px}
+}
