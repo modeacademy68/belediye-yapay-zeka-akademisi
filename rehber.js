@@ -12,7 +12,7 @@
   /* Kareler: yeşil fonu önceden temizlenmiş 96 kare (12 kare/sn) */
   const N = 96, kareler = new Array(N), ctx = tuval.getContext('2d');
   const iste = (i) => {
-    if (!kareler[i]) { const im = new Image(); im.decoding = 'async'; im.src = 'img/baskan-kare/' + String(i).padStart(3, '0') + '.webp'; kareler[i] = im; }
+    if (!kareler[i]) { const im = new Image(); im.decoding = 'async'; im.src = 'img/baskan-kare/' + String(i).padStart(3, '0') + '.webp?v=2'; kareler[i] = im; }
     return kareler[i];
   };
   let cizilen = -1;
