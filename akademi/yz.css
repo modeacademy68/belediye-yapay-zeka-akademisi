@@ -377,3 +377,37 @@ details p{padding:0 22px 20px;color:var(--soluk)}
   .yol-bilgi li:nth-child(-n+2){border-bottom:1px solid var(--cizgi)}
 }
 .form label.tam{grid-column:1/-1}
+
+/* Yol başlığı v2: derli toplu, hedef öne çıkar */
+.yol-panel{padding:28px}
+.yol-ust{grid-template-columns:1fr 260px;gap:14px 32px;align-items:stretch;padding-bottom:22px;margin-bottom:24px}
+.yol-sol{align-self:center}
+.yol-ust h3{font-size:1.75rem}
+.yol-ozet{margin-top:6px;font-size:1rem}
+.yol-kazanim{margin:8px 0 0;padding:0;border:0;background:none;font-size:.95rem;color:var(--murekkep)}
+.yol-kazanim b{display:inline;margin:0;font-size:inherit;letter-spacing:0;text-transform:none;color:var(--turuncu-k)}
+.yol-hedefkart{background:var(--gece);color:#fff;border-radius:12px;padding:18px 22px;display:flex;flex-direction:column;justify-content:center;border-left:5px solid var(--turuncu)}
+.yol-hedefkart small{font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--turuncu)}
+.yol-hedefkart b{font:700 2.3rem/1.05 var(--bas);color:#fff;margin:4px 0 2px}
+.yol-hedefkart span{font-size:.92rem;color:var(--acik);line-height:1.35}
+.yol-serit{grid-column:1/-1;display:flex;align-items:center;gap:10px 22px;flex-wrap:wrap;padding:10px 14px;background:var(--kagit);border-radius:10px}
+.yol-serit .yol-bilgi{margin:0;border:0;border-radius:0;width:auto;display:flex;flex-wrap:wrap;gap:4px 18px;background:none;overflow:visible}
+.yol-serit .yol-bilgi li{padding:0;border:0;display:flex;align-items:baseline;gap:6px}
+.yol-serit .yol-bilgi small{font-size:.68rem}
+.yol-serit .yol-bilgi b{font-size:.9rem}
+.yol-serit .yol-araclar{all:unset;flex:1;display:flex;align-items:center;gap:10px;min-width:0;padding-left:20px;border-left:1px solid var(--cizgi)}
+.yol-serit .yol-araclar small{font-size:.68rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--soluk);flex:none}
+.yol-serit .yol-araclar ul{display:flex;flex-wrap:wrap;gap:5px;list-style:none;margin:0;padding:0}
+.yol-serit .yol-araclar li{padding:2px 9px;font-size:.78rem;border:1px solid #d9deea;border-radius:999px;background:#fff;font-weight:600;color:var(--gece)}
+@media (max-width:820px){
+  .yol-ust{grid-template-columns:1fr}
+  .yol-hedefkart{flex-direction:row;align-items:baseline;flex-wrap:wrap;gap:4px 10px;padding:14px 16px}
+  .yol-hedefkart small{width:100%}
+  .yol-hedefkart b{font-size:1.8rem;margin:0}
+  .yol-serit .yol-araclar{padding-left:0;border-left:0;flex-basis:100%;align-items:flex-start;flex-direction:column;gap:6px}
+}
+@media (max-width:640px){
+  .yol-panel{padding:18px}
+  .yol-serit .yol-bilgi{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px}
+  .yol-serit .yol-bilgi li:nth-child(-n+2){border:0}
+}

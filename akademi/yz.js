@@ -133,30 +133,41 @@
     panel.textContent = '';
     panel.setAttribute('aria-labelledby', 'yolSekme' + i);
     var ust = el('div', 'yol-ust');
-    var sol = el('div');
-    sol.appendChild(el('p', 'yol-hedef', 'Ulusal hedef: ' + y.hedef));
+    var sol = el('div', 'yol-sol');
     sol.appendChild(el('h3', '', y.ad));
     sol.appendChild(el('p', 'yol-ozet', y.ozet));
+    var kaz = el('p', 'yol-kazanim');
+    kaz.appendChild(el('b', '', 'Yolun sonunda: '));
+    kaz.appendChild(document.createTextNode(y.kazanim));
+    sol.appendChild(kaz);
+    ust.appendChild(sol);
+
+    // Ulusal hedef kartı: sayı büyük, açıklama altında
+    var hp = y.hedef.match(/^([\d.,]+ (?:milyon|bin))\s+(.*)$/) || [null, y.hedef, ''];
+    var hk = el('div', 'yol-hedefkart');
+    hk.appendChild(el('small', '', 'Ulusal hedef'));
+    hk.appendChild(el('b', '', hp[1]));
+    hk.appendChild(el('span', '', hp[2]));
+    ust.appendChild(hk);
+
+    // Tek satırlık özet şerit: seviye, kurs, ders, ön bilgi + araçlar
+    var serit = el('div', 'yol-serit');
     var toplam = y.k.reduce(function (t, k) { return t + (k[2] || 0); }, 0);
     var bilgi = el('ul', 'yol-bilgi');
-    [['Seviye', SEVIYE[y.ad] || 'Başlangıç'], ['Kurs', y.k.length + ' kurs'], ['Ders', toplam ? toplam + '+ video ders' : 'Yakında'], ['Ön bilgi', y.ad === 'Yapay zekâ mühendisliği' ? 'Gerekmez, Python ile başlar' : 'Gerekmez']].forEach(function (s) {
-      var li = el('li'); li.appendChild(el('small', '', s[0])); li.appendChild(el('b', '', s[1])); bilgi.appendChild(li);
+    [['Seviye', SEVIYE[y.ad] || 'Başlangıç'], ['Kurs', y.k.length], ['Ders', toplam ? toplam + '+' : 'Yakında'], ['Ön bilgi', 'Gerekmez']].forEach(function (s) {
+      var li = el('li'); li.appendChild(el('small', '', s[0])); li.appendChild(el('b', '', String(s[1]))); bilgi.appendChild(li);
     });
-    sol.appendChild(bilgi);
-    var kaz = el('p', 'yol-kazanim');
-    kaz.appendChild(el('b', '', 'Yolun sonunda'));
-    kaz.appendChild(document.createTextNode(y.kazanim));
-    ust.appendChild(sol);
-    ust.appendChild(kaz);
-    var ya = yolAraclari(y), ar = null;
+    serit.appendChild(bilgi);
+    var ya = yolAraclari(y);
     if (ya.length) {
-      ar = el('div', 'yol-araclar');
-      ar.appendChild(el('b', '', 'Araçlar'));
+      var ar = el('div', 'yol-araclar');
+      ar.appendChild(el('small', '', 'Araçlar'));
       var ul = el('ul');
       ya.forEach(function (a) { ul.appendChild(el('li', '', a)); });
       ar.appendChild(ul);
+      serit.appendChild(ar);
     }
-    if (ar) ust.appendChild(ar);
+    ust.appendChild(serit);
     panel.appendChild(ust);
 
     var liste = el('ol', 'kurslar');
