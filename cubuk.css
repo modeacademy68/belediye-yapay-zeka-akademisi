@@ -275,3 +275,4 @@ button.gk{font:inherit;border:0;text-align:left;cursor:pointer;width:100%}
   .ornek-oynat::after{width:32px;height:32px;left:8px;bottom:8px;background-size:18px}
   .ornek-etiket,.ornek-kart b,.ornek-ders{padding:0 4px}
 }
+.hedef-not{margin-top:10px;font-size:.875rem;font-weight:600;opacity:.8}

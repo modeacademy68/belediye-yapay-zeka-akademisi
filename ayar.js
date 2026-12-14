@@ -8,8 +8,8 @@ window.SAYFA = {
   konusma: [
     'Merhaba Çubuklu gençler!',
     'Çubuk Gençlik Bilişim Atölyesi’ne hoş geldiniz.',
-    'Fikrin Çubuk’tan, sahnen Türkiye!',
-    'Cumhurbaşkanımızın Ulusal Yapay Zekâ Okuryazarlığı hedefi çok açık:',
+    'Hedef Türkiye’nin, adım Çubuk’tan!',
+    'Cumhurbaşkanımızın Yapay Zekâ Eylem Planı’ndaki hedef çok açık:',
     '81 ilde açılacak atölyelerle iki yılda 5 milyon vatandaşa yapay zekâ eğitimi.',
     '10 bin ileri düzey yapay zekâ uzmanı, 100 bin uygulama profesyoneli.',
     'Çubuk olarak bu hedefe kendi bilişim atölyemizle katkı veriyoruz.',
