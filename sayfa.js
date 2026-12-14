@@ -108,7 +108,7 @@
   if (!bv) dinle.hidden = true;
   /* Başkanı dinle: tam konuşma videosu oynar, balonda cümleler konuşmayla birlikte ilerler */
   const KISA = bv ? bv.getAttribute('src') : '';
-  const KONUSMA = 'video/baskan-konusma.mp4?v=1';
+  const KONUSMA = 'video/baskan-konusma.mp4?v=2';
   const ALTYAZI = A.konusmaTam || [];
   let altNo = -1;
   function altyaziGuncelle() {

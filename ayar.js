@@ -20,18 +20,16 @@ window.SAYFA = {
   // "Başkanı dinle" konuşmasının balondaki cümleleri: [saniye, metin]
   konusmaTam: [
     [0, 'Değerli gençler, kıymetli Çubuklular.'],
-    [2.8, 'Cumhurbaşkanımız, Türkiye’yi yapay zekâ çağının öncü ülkeleri arasına taşıma hedefini ortaya koydu.'],
-    [7.6, 'Yol haritası belli:'],
-    [9.4, '81 ilde yapay zekâ okuryazarlığı atölyeleri,'],
-    [13.2, 'iki yılda 5 milyon vatandaşımıza eğitim.'],
-    [16.0, 'Cumhurbaşkanımızın gösterdiği bu hedef, bizim için bir görevdir.'],
-    [20.4, 'Çubuk olarak bu seferberlikte ilk adımı atanlardan olmak istiyoruz.'],
-    [24.7, 'Mode Academy iş birliğiyle Gençlik Bilişim Atölyemizi açıyoruz.'],
-    [28.5, 'Yazılım, yapay zekâ, oyun geliştirme, üç boyutlu tasarım;'],
-    [31.6, 'hepsi ücretsiz, hepsi evinizden.'],
-    [34.8, 'Gençler, siz öğrenin, siz üretin.'],
-    [38.3, 'Cumhurbaşkanımızın işaret ettiği yolda biz arkanızdayız.'],
-    [42.0, 'Hedef Türkiye’nin, adım Çubuk’tan.'],
+    [2.95, 'Yol haritası belli:'],
+    [4.8, '81 ilde yapay zekâ okuryazarlığı atölyeleri,'],
+    [8.65, 'iki yılda 5 milyon vatandaşımıza eğitim.'],
+    [11.4, 'Cumhurbaşkanımızın gösterdiği bu hedef, bizim için bir görevdir.'],
+    [15.85, 'Çubuk olarak bu seferberlikte ilk adımı atanlardan olmak istiyoruz.'],
+    [20.1, 'Yazılım, yapay zekâ, oyun geliştirme, üç boyutlu tasarım;'],
+    [23.25, 'hepsi ücretsiz, hepsi evinizden.'],
+    [26.4, 'Gençler, siz öğrenin, siz üretin.'],
+    [30.0, 'Cumhurbaşkanımızın işaret ettiği yolda biz arkanızdayız.'],
+    [33.7, 'Hedef Türkiye’nin, adım Çubuk’tan.'],
   ],
 
   // Kaydırırken köşedeki rehber başkanın bölüm bölüm söyledikleri
