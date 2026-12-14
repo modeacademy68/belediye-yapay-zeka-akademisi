@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Belediye Yapay Zekâ Akademisi · Örnek site</title>
+<meta name="description" content="Türkiye Yapay Zekâ Eylem Planı doğrultusunda belediyelerin 16–18 yaş arası gençlere verdiği ücretsiz online yapay zekâ eğitimi: örnek site.">
+<meta name="theme-color" content="#0a1733">
+<meta property="og:title" content="Belediye Yapay Zekâ Akademisi">
+<meta property="og:description" content="16–18 yaş arası gençlere ücretsiz online yapay zekâ eğitimi.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="img/paylasim.jpg">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%2732%27 fill=%27%230a1733%27/%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%2726%27 fill=%27none%27 stroke=%27%23f28c28%27 stroke-width=%272%27/%3E%3Ctext x=%2732%27 y=%2742%27 font-family=%27Georgia%27 font-size=%2728%27 font-weight=%27700%27 fill=%27%23fff%27 text-anchor=%27middle%27%3EYZ%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="yz.css?v=21">
+</head>
+<body>
+<a class="atla" href="#yollar">İçeriğe geç</a>
+
+<p class="serit">Belediyelere sunulmak üzere hazırlanmış örnek sitedir. Belediye adı, logosu ve başkan mesajı her belediyeye göre düzenlenir.</p>
+
+<header class="ust" id="ust">
+  <a class="kimlik" href="#acilis">
+    <span class="arma" aria-hidden="true"><i data-arma>B</i></span>
+    <span class="kimlik-yazi"><b data-b>Belediyemiz</b><small>Yapay Zekâ Akademisi</small></span>
+  </a>
+  <nav class="menu" id="menu" aria-label="Sayfa bölümleri">
+    <a href="#hedef">Ulusal hedef</a>
+    <a href="#yollar">Eğitim yolları</a>
+    <a href="vitrin.html" data-bag>Vitrin</a>
+    <a href="#veliler">Veliler</a>
+    <a href="#belediye">Belediye için</a>
+    <a href="#sss">Sorular</a>
+  </nav>
+  <a class="dugme kucuk" href="#basvuru">Başvur</a>
+  <button class="menu-ac" id="menuAc" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menüyü aç"><i></i><i></i><i></i></button>
+</header>
+
+<main>
+
+<section class="acilis" id="acilis">
+  <div class="kap acilis-izgara">
+    <div class="acilis-yazi">
+      <p class="etiket">Türkiye Yapay Zekâ Eylem Planı 2026–2030 doğrultusunda</p>
+      <h1>Hedef Türkiye’nin.<br><em>İlk adım bu şehirden.</em></h1>
+      <p class="giris"><span data-b>Belediyemiz</span>, 16–18 yaş arası gençlerine ücretsiz online yapay zekâ eğitimi veriyor. Dersler evden izlenir, her kursun sonunda sertifika verilir.</p>
+      <div class="dugmeler">
+        <a class="dugme" href="#basvuru">Ücretsiz başvur</a>
+        <a class="dugme cizgi" href="#yollar">Eğitim yollarını gör</a>
+      </div>
+      <ul class="ozet">
+        <li><b>16–18</b><span>yaş</span></li>
+        <li><b>5</b><span>eğitim yolu</span></li>
+        <li><b>25</b><span>kurs</span></li>
+        <li><b>0 ₺</b><span>ücret</span></li>
+      </ul>
+    </div>
+    <figure class="baskan" id="baskan">
+      <img class="baskan-img" id="baskanImg" src="img/baskan-3b.webp" alt="Belediye başkanını temsil eden karakter" width="720" height="1280">
+      <canvas class="baskan-img baskan-tuval" id="baskanTuval" aria-hidden="true" hidden></canvas>
+      <video id="baskanVideo" src="video/baskan-konusma-yesil.mp4?v=1" playsinline preload="auto" hidden></video>
+      <button class="ses-dugme sessiz" id="sesDugme" type="button" aria-pressed="false"><span class="dinle-ikon" aria-hidden="true"></span><span class="ses-yazi">Sesi aç</span></button>
+      <figcaption class="baskan-not">Temsilî görsel</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="yolculuk" class="yolculuk" aria-label="Sokaktan bir gencin odasına">
+  <div class="yolculuk-cerceve">
+    <canvas id="kareTuval" class="kare-tuval" aria-hidden="true"></canvas>
+    <img class="kare-yedek" src="img/genc.webp" alt="Akşam saatinde odasında bilgisayar başında çalışan bir genç">
+    <div class="yolculuk-perde" aria-hidden="true"></div>
+    <div class="yolculuk-metinler">
+      <p class="ym"><span>Şehrimizin mahallelerinde</span> binlerce pencere var.</p>
+      <p class="ym"><span>O pencerelerin birinde</span> geleceğin yapay zekâ uzmanı oturuyor.</p>
+      <p class="ym ym-buyuk">Akademi artık onun odasında.</p>
+    </div>
+    <div class="ilerleme" aria-hidden="true"><i id="ilerlemeCubuk"></i></div>
+  </div>
+</section>
+
+<section class="hedef" id="hedef" aria-labelledby="hedefBaslik">
+  <div class="kap">
+    <div class="hedef-ust">
+      <p class="etiket acik">Ulusal hedef</p>
+      <h2 id="hedefBaslik">Ulusal hedef ortak; ilk adımı şehrimiz atıyor.</h2>
+      <p class="hedef-not">Türkiye Yapay Zekâ Eylem Planı 2026–2030; 13 Haziran 2026’da açıklanan hedefler.</p>
+    </div>
+    <ol class="hedefler">
+      <li>
+        <b data-say="81">81</b>
+        <span>ilde yapay zekâ okuryazarlığı atölyesi</span>
+        <p><i>Bizim payımız</i> Şehrin online atölyesi: bina beklemeden, her eve.</p>
+      </li>
+      <li>
+        <b>5 milyon</b>
+        <span>vatandaşa iki yılda eğitim</span>
+        <p><i>Bizim payımız</i> Üretken yapay zekâ ve oyun geliştirme yolları, 16–18 yaş arası her gence.</p>
+      </li>
+      <li>
+        <b>100 bin</b>
+        <span>uygulama profesyoneli</span>
+        <p><i>Bizim payımız</i> Okuryazarlık ile otomasyon ve asistanlar yolları.</p>
+      </li>
+      <li>
+        <b>10 bin</b>
+        <span>ileri düzey yapay zekâ uzmanı</span>
+        <p><i>Bizim payımız</i> Python’dan makine öğrenmesine mühendislik yolu.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="yollar" id="yollar">
+  <div class="kap">
+    <div class="bolum-ust">
+      <p class="etiket">Eğitim yolları</p>
+      <h2>Beş yol, tek hedef: yapay zekâyı kullanan değil, yöneten gençler.</h2>
+      <p class="bolum-not">Genç ilgisine göre yolunu seçer; her yolda kurslar sırayla açılır.</p>
+    </div>
+    <div class="yol-sekme" role="tablist" aria-label="Eğitim yolları" id="yolSekme"></div>
+    <div class="yol-panel" id="yolPanel" role="tabpanel" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="isleyis" id="isleyis">
+  <div class="kap">
+    <div class="bolum-ust">
+      <p class="etiket">Nasıl işler?</p>
+      <h2>Başvurudan sertifikaya dört adım.</h2>
+    </div>
+    <ol class="adimlar">
+      <li><b>Başvur</b><p>Genç, belediyenin sayfasından ücretsiz kaydolur. Şehirde oturduğunu beyan etmesi yeterlidir.</p></li>
+      <li><b>Yolunu seç</b><p>Üretken yapay zekâ, oyun geliştirme, okuryazarlık, otomasyon ya da mühendislik: ilgisine uyan yolu seçer.</p></li>
+      <li><b>Evden öğren</b><p>Video dersleri kendi hızında izler, ödev ve sınavlarla ilerler. Bilgisayar ve internet yeter.</p></li>
+      <li><b>Belgeni al</b><p>%80 ve üzeri başarıyla bitirdiği her kurs için sertifika alır; eserini vitrinde yayınlar.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="belge" id="sertifika">
+  <div class="kap">
+    <div class="bolum-ust belge-ust">
+      <div>
+        <p class="etiket">Sertifika</p>
+        <h2>Emeğin belgeye dönüşür.</h2>
+      </div>
+      <p class="bolum-not">Eğitimleri eğitmenin ya da mentörün olmadan da kendi hızında alabilirsin. Bir kursu %80 ve üzeri başarıyla bitirdiğinde sertifikan hazırdır.</p>
+    </div>
+    <div class="belge-izgara">
+      <article>
+        <span class="belge-etiket">Her başarılı kursta</span>
+        <h3>Mode Sertifikası</h3>
+        <p>Kursu bitirip %80 ve üzeri başarı sağlayan her öğrenci alır.</p>
+      </article>
+      <article class="belge-koyu">
+        <span class="belge-etiket">İsteğe bağlı</span>
+        <h3>e-Devlet onaylı üniversite sertifikası</h3>
+        <p>%80 başarı gösterdiğin kurslarda, sertifika ücretini ödeyerek Ankara Yıldırım Beyazıt Üniversitesi onaylı sertifikanı alabilirsin. Sertifikan e-Devlet onaylıdır.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="veliler" id="veliler">
+  <div class="kap">
+    <div class="bolum-ust veli-ust">
+      <div>
+        <p class="etiket">Veliler için</p>
+        <h2>Çocuğunuz evde öğrenir, siz her adımı görürsünüz.</h2>
+      </div>
+      <p class="bolum-not">Online eğitimde velilerin ilk sorusu güvenliktir. Akademi, ailenin gözü önünde ve aileyle birlikte işleyecek biçimde kuruldu.</p>
+    </div>
+    <ul class="veli-izgara">
+      <li><span class="veli-ikon i-goz" aria-hidden="true"></span><b>İlerlemeyi siz de izlersiniz</b><p>Veli hesabından hangi kursta olduğunu, izlediği dersleri, ödevlerini ve aldığı sertifikaları görürsünüz. Her hafta kısa bir özet gelir.</p></li>
+      <li><span class="veli-ikon i-kalkan" aria-hidden="true"></span><b>Reklamsız, güvenli ortam</b><p>Sitede reklam ve dış bağlantı yönlendirmesi yoktur. Vitrine gönderilen eserler yayından önce incelenir; gençler kullanıcı adıyla görünür.</p></li>
+      <li><span class="veli-ikon i-el" aria-hidden="true"></span><b>Takıldığında yalnız değil</b><p>Ödevler yapay zekâ desteğiyle hemen değerlendirilir; açıklama gerektiğinde mentör inceler. Soru sorma alanı her kursta açıktır.</p></li>
+      <li><span class="veli-ikon i-kilit" aria-hidden="true"></span><b>Kişisel veri korunur</b><p>18 yaşından küçükler veli onayıyla kaydolur. Bilgiler yalnız eğitim için kullanılır, üçüncü kişilerle paylaşılmaz (KVKK).</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="vitrin-tanitim" id="vitrin">
+  <div class="kap">
+    <div class="vt-ust">
+      <div>
+        <p class="etiket">Vitrin</p>
+        <h2>Gençlerin ürettiği her iş vitrinde.</h2>
+      </div>
+      <p class="bolum-not">Proje, görsel, çizgi roman, oyun, kısa film, müzik ve web sitesi. Her eser beğenilir, yorumlanır ve belediyemizin etiketiyle sosyal medyada paylaşılır.</p>
+    </div>
+    <div class="vt-izgara">
+      <a href="vitrin.html#p1" data-bag><img src="img/vitrin/proje-c.webp" alt="Akıllı Sulama Sistemi projesi" loading="lazy" width="880" height="491"><span>Proje</span></a>
+      <a href="vitrin.html#e2" data-bag><img src="img/vitrin/oyun-a.webp" alt="Kristal Adaları adlı oyundan ekran görüntüsü" loading="lazy" width="880" height="491"><span>Oyun</span></a>
+      <a href="vitrin.html#e4" data-bag><img src="img/vitrin/anim-a.webp" alt="Fener adlı kısa filmden bir kare" loading="lazy" width="880" height="491"><span>Kısa film</span></a>
+    </div>
+    <a class="dugme" href="vitrin.html" data-bag>Vitrini gez</a>
+  </div>
+</section>
+
+<section class="belediye" id="belediye">
+  <div class="kap belediye-izgara">
+    <div>
+      <p class="etiket acik">Belediye için</p>
+      <h2>Hizmetiniz her evde, sonucu tek ekranda.</h2>
+      <ul class="kazanc">
+        <li><b>Her evde belediye</b><span>Eğitim, gencin odasında ve ailenin gözü önünde verilir.</span></li>
+        <li><b>Her girişte başkanın selamı</b><span>Site belediyenin adı, logosu ve başkanın mesajıyla açılır.</span></li>
+        <li><b>Yatırım gerekmez</b><span>Bina, donanım ve eğitmen kadrosu olmadan kısa sürede açılır.</span></li>
+        <li><b>Ulusal hedefe katkı rakamla</b><span>Kayıtlı genç, biten kurs ve verilen sertifika raporlanır.</span></li>
+      </ul>
+    </div>
+    <aside class="pano" aria-label="Belediye izleme ekranı örneği">
+      <p class="pano-ust"><b>İzleme ekranı</b><small>Örnek veri</small></p>
+      <dl class="pano-sayi">
+        <div><dt>Kayıtlı genç</dt><dd>1.240</dd></div>
+        <div><dt>Biten kurs</dt><dd>860</dd></div>
+        <div><dt>Verilen sertifika</dt><dd>612</dd></div>
+      </dl>
+      <p class="pano-baslik">Yollara göre katılım</p>
+      <ul class="cubuklar">
+        <li><span>Üretken yapay zekâ</span><i style="--o:86%"></i><b>520</b></li>
+        <li><span>Oyun geliştirme</span><i style="--o:62%"></i><b>375</b></li>
+        <li><span>Okuryazarlık</span><i style="--o:28%"></i><b>170</b></li>
+        <li><span>Otomasyon</span><i style="--o:18%"></i><b>110</b></li>
+        <li><span>Mühendislik</span><i style="--o:11%"></i><b>65</b></li>
+      </ul>
+      <p class="pano-alt">Her genç bir yola sayılır. Mahalle ve okul bazında döküm alınabilir.</p>
+    </aside>
+  </div>
+</section>
+
+<section class="sss" id="sss">
+  <div class="kap dar">
+    <div class="bolum-ust">
+      <p class="etiket">Sorular</p>
+      <h2>Sık sorulanlar</h2>
+    </div>
+    <details open><summary>Eğitim gerçekten ücretsiz mi?</summary><p>Evet. Bedeli belediye karşılar; gençten ve ailesinden ücret alınmaz.</p></details>
+    <details><summary>Kimler başvurabilir?</summary><p>Şehirde oturan 16–18 yaş arası gençler. Ön bilgi şartı yoktur. 18 yaşını doldurmamış gençler veli onayıyla kaydolur.</p></details>
+    <details><summary>Haftada ne kadar zaman ayırmalı?</summary><p>Dersler kısa videolardan oluşur. Haftada 3–4 saat ayıran bir genç, bir kursu birkaç haftada bitirir; hız tamamen kendisine bağlıdır.</p></details>
+    <details><summary>Hangi cihaz gerekir?</summary><p>İnternete bağlı bir bilgisayar yeterlidir. Okuryazarlık yolundaki derslerin çoğu tabletten de izlenebilir.</p></details>
+    <details><summary>Evde bilgisayarım yoksa ne olur?</summary><p>Belediyenin gençlik merkezleri ve kütüphanelerindeki bilgisayarlardan hesabınla girip kaldığın yerden devam edebilirsin.</p></details>
+    <details><summary>Dersler ne zaman?</summary><p>Dersler kayıtlıdır; genç okul programına göre istediği saatte izler.</p></details>
+    <details><summary>Sertifika nasıl verilir?</summary><p>Kursun derslerini ve ödevlerini tamamlayıp %80 ve üzeri başarı sağladığında sertifika hesabında oluşur. İstersen ücretini ödeyerek e-Devlet onaylı üniversite sertifikası da alabilirsin.</p></details>
+  </div>
+</section>
+
+<section class="basvuru" id="basvuru">
+  <div class="kap basvuru-izgara">
+    <div>
+      <p class="etiket acik">Başvuru</p>
+      <h2>Yapay zekâ çağında yerini al.</h2>
+      <p class="basvuru-not">Başvurun belediyeye ulaşır; hesabın açıldığında e-posta ile bilgi verilir.</p>
+    </div>
+    <form class="form" id="form" novalidate>
+      <label>Ad soyad<input name="ad" autocomplete="name" required></label>
+      <label>Doğum yılı<input name="yil" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" placeholder="Örn. 2009" required></label>
+      <label>E-posta<input name="eposta" type="email" autocomplete="email" required></label>
+      <label>Telefon<input name="tel" type="tel" autocomplete="tel" placeholder="05xx xxx xx xx" required></label>
+      <label>Mahalle<input name="mahalle" required></label>
+      <label>Okul (isteğe bağlı)<input name="okul"></label>
+      <label class="tam">İlgilendiğin yol
+        <select name="yol"><option>Üretken yapay zekâ</option><option>YZ ile 2B-3B Oyun Geliştirme</option><option>Okuryazarlık</option><option>Otomasyon ve asistanlar</option><option>Yapay zekâ mühendisliği</option><option>Henüz karar vermedim</option></select>
+      </label>
+      <fieldset class="veli-alan" id="veliAlan" hidden disabled>
+        <legend>Veli bilgisi <small>18 yaşından küçükler için</small></legend>
+        <label>Veli ad soyad<input name="veliAd" required></label>
+        <label>Veli telefonu<input name="veliTel" type="tel" placeholder="05xx xxx xx xx" required></label>
+        <label class="onay"><input type="checkbox" name="veliOnay" required> Velisi olarak çocuğumun akademiye katılmasına onay veriyorum.</label>
+      </fieldset>
+      <label class="onay"><input type="checkbox" name="kvkk" required> <span><a href="#kvkk">Aydınlatma metnini</a> okudum; bilgilerimin eğitim amacıyla işlenmesini kabul ediyorum.</span></label>
+      <button class="dugme" type="submit">Başvuruyu gönder</button>
+      <p class="form-not" id="formNot" role="status">Örnek formdur; bilgi gönderilmez ve kaydedilmez.</p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="alt">
+  <div class="kap alt-izgara">
+    <p><b data-b>Belediyemiz</b> Yapay Zekâ Akademisi</p>
+    <p>Eğitim içeriği ve altyapı: Mode Academy</p>
+    <p class="alt-baglanti"><a href="#kvkk" id="kvkk">KVKK aydınlatma metni</a> · <a href="#basvuru">İletişim: Alo 153</a></p>
+    <p class="alt-kaynak">Hedef rakamları: Türkiye Yapay Zekâ Eylem Planı 2026–2030 (13 Haziran 2026 açıklaması, basın haberleri).</p>
+  </div>
+</footer>
+
+<dialog class="kurs-video" id="kursVideo" aria-label="Kurs tanıtım videosu">
+  <div class="kv-ust"><div><small>Kurs tanıtımı · Mode Academy</small><h3></h3></div><button class="kv-kapat" type="button" aria-label="Kapat">&times;</button></div>
+  <div class="kv-oynatici"></div>
+</dialog>
+<script src="yz.js?v=25"></script>
+</body>
+</html>

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vitrin · Belediye Yapay Zekâ Akademisi · Örnek site</title>
+<meta name="description" content="Akademideki gençlerin yapay zekâ ile ürettiği projeler, görseller, çizgi romanlar, oyunlar, kısa filmler, müzikler ve web siteleri.">
+<meta name="theme-color" content="#0a1733">
+<meta property="og:title" content="Gençlerin Vitrini · Belediye Yapay Zekâ Akademisi">
+<meta property="og:description" content="Gençlerimizin yapay zekâ ile ürettikleri.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="img/vitrin/sehir-a.webp">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%2732%27 fill=%27%230a1733%27/%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%2726%27 fill=%27none%27 stroke=%27%23f28c28%27 stroke-width=%272%27/%3E%3Ctext x=%2732%27 y=%2742%27 font-family=%27Georgia%27 font-size=%2728%27 font-weight=%27700%27 fill=%27%23fff%27 text-anchor=%27middle%27%3EYZ%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="yz.css?v=4">
+<link rel="stylesheet" href="vitrin.css?v=2">
+</head>
+<body>
+
+<p class="serit">Belediyelere sunulmak üzere hazırlanmış örnek sitedir. Vitrindeki eserler örnektir; beğeni ve yorumlar yalnız bu tarayıcıda saklanır.</p>
+
+<header class="ust" id="ust">
+  <a class="kimlik" href="index.html" data-bag>
+    <span class="arma" aria-hidden="true"><i data-arma>B</i></span>
+    <span class="kimlik-yazi"><b data-b>Belediyemiz</b><small>Yapay Zekâ Akademisi</small></span>
+  </a>
+  <nav class="menu" id="menu" aria-label="Site menüsü">
+    <a href="index.html#hedef" data-bag>Ulusal hedef</a>
+    <a href="index.html#yollar" data-bag>Eğitim yolları</a>
+    <a href="vitrin.html" data-bag aria-current="page">Vitrin</a>
+    <a href="index.html#belediye" data-bag>Belediye için</a>
+    <a href="index.html#sss" data-bag>Sorular</a>
+  </nav>
+  <a class="dugme kucuk" href="index.html#basvuru" data-bag>Başvur</a>
+  <button class="menu-ac" id="menuAc" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menüyü aç"><i></i><i></i><i></i></button>
+</header>
+
+<main>
+
+<section class="v-ust">
+  <div class="kap v-ust-izgara">
+    <div>
+      <p class="etiket acik">Vitrin</p>
+      <h1>Gençlerimizin ürettikleri burada.</h1>
+      <p class="v-ust-not">Akademideki her genç bitirdiği işi vitrinde yayınlar. Beğenilir, yorumlanır, paylaşılır. Paylaşılan her eserde belediyemizin adı etiket olarak yer alır.</p>
+      <div class="dugmeler">
+        <button class="dugme" type="button" id="yayinlaAc">Eserini yayınla</button>
+        <a class="dugme cizgi" href="#akis">Vitrini gez</a>
+      </div>
+    </div>
+    <dl class="v-sayilar" aria-label="Vitrin özeti">
+      <div><dt>Eser</dt><dd id="sayEser">0</dd></div>
+      <div><dt>Beğeni</dt><dd id="sayBegeni">0</dd></div>
+      <div><dt>Paylaşım</dt><dd id="sayPaylas">0</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="v-akis" id="akis">
+  <div class="kap">
+    <div class="v-arac">
+      <div class="v-suzgec" role="group" aria-label="Türe göre süz" id="suzgec"></div>
+      <label class="v-sira">Sırala
+        <select id="sirala">
+          <option value="yeni">En yeni</option>
+          <option value="begeni">En çok beğenilen</option>
+          <option value="yorum">En çok yorumlanan</option>
+        </select>
+      </label>
+    </div>
+    <div class="v-izgara" id="izgara" aria-live="polite"></div>
+    <p class="v-bos" id="bos" hidden>Bu türde henüz eser yok. İlk yayınlayan sen ol.</p>
+  </div>
+</section>
+
+<section class="v-nasil">
+  <div class="kap">
+    <div class="bolum-ust">
+      <p class="etiket">Paylaşım</p>
+      <h2>Eserin vitrinde kalmaz, şehre yayılır.</h2>
+    </div>
+    <ol class="adimlar">
+      <li><b>Yayınla</b><p>Kurs sonunda ürettiğin projeyi, görseli, oyunu, filmi ya da siteyi vitrine yüklersin.</p></li>
+      <li><b>Beğeni ve yorum al</b><p>Arkadaşların ve eğitmenlerin beğenir, yorum yazar. Yorumlar belediye tarafından izlenir.</p></li>
+      <li><b>Kendi hesabında paylaş</b><p>İstersen tek tıkla WhatsApp, Instagram, X, Facebook ya da LinkedIn’de paylaşırsın.</p></li>
+      <li><b>Etiket kendiliğinden gelir</b><p>Portalın hazırladığı paylaşım metnine belediyemizin adı etiket olarak eklenir: <span class="v-etiket-ornek" data-etiket>#Belediyemiz</span></p></li>
+    </ol>
+  </div>
+</section>
+
+</main>
+
+<!-- Eser penceresi -->
+<dialog class="v-pencere" id="eserPencere" aria-labelledby="eBaslik">
+  <button class="v-kapat" type="button" data-kapat aria-label="Kapat">×</button>
+  <div class="v-pencere-izgara">
+    <figure class="v-buyuk"><img id="eGorsel" src="" alt=""></figure>
+    <div class="v-yan">
+      <span class="v-tur" id="eTur"></span>
+      <h2 id="eBaslik"></h2>
+      <p class="v-yazar" id="eYazar"></p>
+      <p class="v-aciklama" id="eAciklama"></p>
+      <div class="v-eylem">
+        <button class="v-begen" type="button" id="eBegen" aria-pressed="false"><span class="v-kalp" aria-hidden="true"></span><b id="eBegeniSay">0</b> beğeni</button>
+        <button class="v-paylas-ac" type="button" id="ePaylasAc">Paylaş</button>
+      </div>
+
+      <div class="v-paylas" id="ePaylas" hidden>
+        <p class="v-paylas-baslik">Paylaşım metni</p>
+        <p class="v-paylas-not">Etiketleri portal ekledi; metni değiştirebilirsin.</p>
+        <textarea id="ePaylasMetin" rows="4"></textarea>
+        <div class="v-agl">
+          <a class="ag ag-wa" id="agWa" target="_blank" rel="noopener">WhatsApp</a>
+          <a class="ag ag-x" id="agX" target="_blank" rel="noopener">X</a>
+          <a class="ag ag-fb" id="agFb" target="_blank" rel="noopener">Facebook</a>
+          <a class="ag ag-li" id="agLi" target="_blank" rel="noopener">LinkedIn</a>
+          <button class="ag ag-ig" type="button" id="agIg">Instagram</button>
+          <button class="ag ag-kopya" type="button" id="agKopya">Metni kopyala</button>
+        </div>
+        <p class="v-paylas-durum" id="ePaylasDurum" role="status"></p>
+      </div>
+
+      <div class="v-yorumlar">
+        <p class="v-yorum-baslik"><b id="eYorumSay">0</b> yorum</p>
+        <ul id="eYorumlar"></ul>
+        <form class="v-yorum-form" id="eYorumForm">
+          <label class="gizli" for="eYorumMetin">Yorumun</label>
+          <input id="eYorumMetin" maxlength="280" placeholder="Yorum yaz…" autocomplete="off">
+          <button class="dugme kucuk" type="submit">Gönder</button>
+        </form>
+        <p class="v-yorum-not">Yorumlar belediye moderatörü tarafından izlenir. Saygılı dil kullan.</p>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<!-- Yayınlama penceresi -->
+<dialog class="v-pencere v-yayin" id="yayinPencere" aria-labelledby="yBaslik">
+  <button class="v-kapat" type="button" data-kapat aria-label="Kapat">×</button>
+  <form id="yayinForm" class="v-yayin-form" novalidate>
+    <p class="etiket">Vitrine ekle</p>
+    <h2 id="yBaslik">Eserini yayınla</h2>
+    <label class="v-dosya" id="dosyaAlan">
+      <input type="file" id="yDosya" accept="image/*">
+      <span id="dosyaYazi">Görsel seç: kapak, ekran görüntüsü ya da afiş</span>
+      <img id="yOnizleme" alt="" hidden>
+    </label>
+    <label>Eserin adı<input id="yAd" maxlength="60" required></label>
+    <label>Türü<select id="yTur"></select></label>
+    <label>Kısa açıklama<textarea id="yAciklama" rows="3" maxlength="400" placeholder="Ne yaptın, hangi yapay zekâ araçlarını kullandın?"></textarea></label>
+    <fieldset class="v-oto">
+      <legend>Yayınlanınca otomatik paylaş</legend>
+      <p>Hesaplarını portala bir kez bağlarsın; eserin yayınlandığında belediye etiketiyle birlikte paylaşılır.</p>
+      <label class="v-onay"><input type="checkbox" name="oto" value="Instagram"> Instagram</label>
+      <label class="v-onay"><input type="checkbox" name="oto" value="X"> X</label>
+      <label class="v-onay"><input type="checkbox" name="oto" value="Facebook"> Facebook</label>
+      <label class="v-onay"><input type="checkbox" name="oto" value="LinkedIn"> LinkedIn</label>
+      <p class="v-oto-etiket">Eklenecek etiketler: <span data-etiketler></span></p>
+    </fieldset>
+    <button class="dugme" type="submit">Vitrinde yayınla</button>
+    <p class="form-not" id="yNot" role="status">Örnek sitede eser yalnız bu tarayıcıda görünür.</p>
+  </form>
+</dialog>
+
+<footer class="alt">
+  <div class="kap alt-izgara">
+    <p><b data-b>Belediyemiz</b> Yapay Zekâ Akademisi</p>
+    <p>Eğitim içeriği ve altyapı: Mode Academy</p>
+    <p class="alt-kaynak">Vitrindeki eserler örnek olarak yapay zekâ ile hazırlanmıştır.</p>
+  </div>
+</footer>
+
+<script src="vitrin.js?v=4"></script>
+</body>
+</html>
