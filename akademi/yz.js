@@ -86,7 +86,7 @@
 
   // Sıra: Üretken yapay zekâ, Oyun geliştirme, Okuryazarlık, Otomasyon, Mühendislik
   YOLLAR = [YOLLAR[1], YOLLAR[4], YOLLAR[0], YOLLAR[2], YOLLAR[3]];
-  var HEDEFLER = ['5 milyon vatandaşa eğitim', '5 milyon vatandaşa eğitim',
+  var HEDEFLER = ['5 milyon vatandaşa eğitim', '100 bin uygulama profesyoneli',
     '100 bin uygulama profesyoneli', '100 bin uygulama profesyoneli', '10 bin ileri düzey uzman'];
   YOLLAR.forEach(function (y, i) { y.no = '0' + (i + 1); y.hedef = HEDEFLER[i]; });
   var SEVIYE = { 'Üretken yapay zekâ': 'Başlangıç', 'YZ ile 2B-3B Oyun Geliştirme': 'Başlangıç → Orta',
