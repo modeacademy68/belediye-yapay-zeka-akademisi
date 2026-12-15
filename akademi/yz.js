@@ -405,7 +405,7 @@
     boyutla(); guncelle();
   })();
 
-  /* 7. Örnek form: hiçbir şey gönderilmez. Yaş 16–18 denetlenir; 18 yaşından küçüklerde veli bilgisi istenir. */
+  /* 7. Örnek form: hiçbir şey gönderilmez. Yaş 14–20 denetlenir; 18 yaşından küçüklerde veli bilgisi istenir. */
   var form = document.getElementById('form'), not = document.getElementById('formNot'),
     veliAlan = document.getElementById('veliAlan');
   if (form) {
@@ -426,7 +426,7 @@
       var a = yas();
       if (!form.ad.value.trim()) return hata('Lütfen adını ve soyadını yaz.', form.ad);
       if (a === null) return hata('Doğum yılını dört rakamla yaz (örn. 2009).', form.yil);
-      if (a < 16 || a > 18) return hata('Akademi 16–18 yaş arası gençler içindir. Bu yıl ' + a + ' yaşına giriyorsun.', form.yil);
+      if (a < 14 || a > 20) return hata('Akademi 14–20 yaş arası gençler içindir. Bu yıl ' + a + ' yaşına giriyorsun.', form.yil);
       if (!form.eposta.checkValidity()) return hata('Geçerli bir e-posta adresi yaz.', form.eposta);
       if (form.tel.value.replace(/\D/g, '').length < 10) return hata('Telefon numaranı 10 ya da 11 rakamla yaz.', form.tel);
       if (!form.mahalle.value.trim()) return hata('Oturduğun mahalleyi yaz.', form.mahalle);
