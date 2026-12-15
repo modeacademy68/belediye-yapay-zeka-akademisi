@@ -23,13 +23,13 @@
   /* 2. Eğitim yolları */
   var YOLLAR = [
     {
-      ad: 'Okuryazarlık', no: '01', hedef: '5 milyon vatandaşa eğitim',
-      ozet: 'Yapay zekânın nasıl gördüğünü, duyduğunu ve öğrendiğini deneyerek kavra.',
+      ad: 'Makine Öğrenmesi', no: '01', hedef: '5 milyon vatandaşa eğitim',
+      ozet: 'Rehberin Harezmî ile yapay zekânın nasıl gördüğünü, duyduğunu ve öğrendiğini deneyerek kavra.',
       kazanim: 'Yapay zekânın ne yapıp ne yapamadığını açıklar, kendi modelini eğitir.',
       k: [
-        ['87', 'Harezmî ile Yapay Zekâ 1 · Görmek', 64, 1251090962],
-        ['100', 'Harezmî ile Yapay Zekâ 2 · Duymak ve Hareket', 147, 1251090976],
-        ['101', 'Harezmî ile Yapay Zekâ 3 · Öğrenen Makineler', 49, 1251090987]
+        ['87', 'Makinenin Gözü · Görüntü ve Yüz Tanıma', 64, 1251090962],
+        ['100', 'Makinenin Kulağı · Ses, Dil ve Hareket', 147, 1251090976],
+        ['101', 'Model Atölyesi · Kendi Yapay Zekânı Eğit', 49, 1251090987]
       ]
     },
     {
@@ -84,13 +84,13 @@
     }
   ];
 
-  // Sıra: Üretken yapay zekâ, Oyun geliştirme, Okuryazarlık, Otomasyon, Mühendislik
+  // Sıra: Üretken yapay zekâ, Oyun geliştirme, Makine öğrenmesi, Otomasyon, Mühendislik
   YOLLAR = [YOLLAR[1], YOLLAR[4], YOLLAR[0], YOLLAR[2], YOLLAR[3]];
   var HEDEFLER = ['5 milyon vatandaşa eğitim', '100 bin uygulama profesyoneli',
     '100 bin uygulama profesyoneli', '100 bin uygulama profesyoneli', '10 bin ileri düzey uzman'];
   YOLLAR.forEach(function (y, i) { y.no = '0' + (i + 1); y.hedef = HEDEFLER[i]; });
   var SEVIYE = { 'Üretken yapay zekâ': 'Başlangıç', 'YZ ile 2B-3B Oyun Geliştirme': 'Başlangıç → Orta',
-    'Okuryazarlık': 'Başlangıç', 'Otomasyon ve asistanlar': 'Orta', 'Yapay zekâ mühendisliği': 'Orta → İleri' };
+    'Makine Öğrenmesi': 'Başlangıç', 'Otomasyon ve asistanlar': 'Orta', 'Yapay zekâ mühendisliği': 'Orta → İleri' };
 
 
   /* Kurslarda kullanılan araçlar (Mode Academy ders başlıkları ve kurs açıklamalarından) */
