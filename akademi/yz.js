@@ -268,57 +268,55 @@
     hedefler.forEach(function (e) { g.observe(e); });
   }
 
-  /* 5. Başkanın konuşması: sayfa açılınca başlar. Tarayıcı sesli başlatmaya izin vermezse
-     sessiz başlar; ziyaretçinin ilk tıklamasında ses açılır ve konuşma baştan alınır. */
+  /* 5. Başkanın konuşması: sayfa açılınca sesli başlar. Düğme iki durumludur:
+     konuşurken "Sesi kapat" (konuşmayı keser), sonra "Tekrar dinle" (baştan, sesli).
+     Tarayıcı sesli başlatmaya izin vermezse sessiz oynatılmaz; konuşma ziyaretçinin
+     sayfaya ilk dokunuşunda / tuşunda sesli başlar. */
   (function () {
     var fig = document.getElementById('baskan'), vid = document.getElementById('baskanVideo'),
       tuval = document.getElementById('baskanTuval'), ses = document.getElementById('sesDugme');
     if (!fig || !vid || !ses) return;
     var az = matchMedia('(prefers-reduced-motion: reduce)').matches;
     var BEKLE = 'video/baskan-3b.mp4?v=1', KONUSMA = vid.getAttribute('src');
-    var konusuyor = true, ilkDokunus = false;
+    var konusuyor = false, bekliyor = false;
 
     function dugme() {
-      var yazi = !konusuyor ? 'Tekrar dinle' : vid.muted ? 'Sesi aç' : 'Sesi kapat';
-      ses.querySelector('.ses-yazi').textContent = yazi;
-      ses.setAttribute('aria-pressed', konusuyor && !vid.muted ? 'true' : 'false');
-      ses.classList.toggle('sessiz', konusuyor && vid.muted);
+      ses.querySelector('.ses-yazi').textContent = konusuyor ? 'Sesi kapat' : bekliyor ? 'Dinle' : 'Tekrar dinle';
+      ses.setAttribute('aria-pressed', konusuyor ? 'true' : 'false');
+      ses.classList.toggle('sessiz', bekliyor);
     }
-    function oynat() { var p = vid.play(); return p && p.catch ? p : { catch: function () {} }; }
-    function konus(sesli) {
-      konusuyor = true;
-      vid.loop = false;
-      if (vid.getAttribute('src') !== KONUSMA) { vid.src = KONUSMA; vid.load(); } else vid.currentTime = 0;
-      vid.muted = !sesli;
-      oynat().catch(function () { vid.muted = true; oynat(); dugme(); });
-      dugme();
-    }
+    function oynat() { var p = vid.play(); return p && p.catch ? p : Promise.resolve(); }
     function bekle() {
       konusuyor = false;
-      vid.muted = true; vid.loop = true; vid.src = BEKLE; vid.load(); oynat();
+      vid.muted = true; vid.loop = true; vid.src = BEKLE; vid.load(); oynat().catch(function () {});
       dugme();
+    }
+    function konus() {
+      konusuyor = true; bekliyor = false;
+      vid.loop = false; vid.muted = false;
+      if (vid.getAttribute('src') !== KONUSMA) { vid.src = KONUSMA; vid.load(); } else vid.currentTime = 0;
+      dugme();
+      return oynat().catch(function () {
+        // Tarayıcı sesli başlatmaya izin vermedi: ilk dokunuşa kadar bekle
+        bekliyor = true; bekle();
+        ['pointerdown', 'keydown', 'touchend'].forEach(function (o) {
+          addEventListener(o, ilk, { capture: true });
+        });
+      });
+    }
+    function ilk(o) {
+      if (!bekliyor) return;
+      ['pointerdown', 'keydown', 'touchend'].forEach(function (t) { removeEventListener(t, ilk, true); });
+      if (o && o.target && o.target.closest && o.target.closest('#sesDugme')) return; // düğme kendi işini yapar
+      konus();
     }
     vid.addEventListener('ended', function () { if (konusuyor) bekle(); });
-    vid.addEventListener('volumechange', dugme);
 
     ses.addEventListener('click', function () {
-      ilkDokunus = true;
-      if (!konusuyor) return konus(true);
-      if (vid.muted) { vid.muted = false; if (vid.currentTime > 2) vid.currentTime = 0; oynat(); }
-      else vid.muted = true;
-      dugme();
+      if (konusuyor) bekle(); else konus();
     });
-    // İlk etkileşimde ses açılır (tarayıcı kuralı gereği sesi ancak ziyaretçi bir şeye dokununca açabiliriz)
-    function ilk() {
-      if (ilkDokunus) return;
-      ilkDokunus = true;
-      if (konusuyor && vid.muted) { vid.muted = false; vid.currentTime = 0; oynat(); dugme(); }
-    }
-    ['pointerdown', 'keydown'].forEach(function (o) { addEventListener(o, ilk, { once: true, capture: true }); });
 
-    // Sesli başlatmayı dene; olmazsa sessiz başlar
-    vid.muted = false;
-    oynat().catch(function () { vid.muted = true; oynat(); dugme(); });
+    konus();
     dugme();
 
     // Yeşil fon tarayıcıda kaldırılır; çizilemezse duran görsel kalır
